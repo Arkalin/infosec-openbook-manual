@@ -1,6 +1,6 @@
 """Module 00 (Exam Index + Quick Reference Tables + Casio fx-991CN X) and Module 01 (Classical Cryptography)."""
 from helpers import (
-    kbd, kstep, frac, mat2, eq_sys, qref, sec_ref, prob_ref, step_badge,
+    kbd, kstep, mat2, eq_sys, nw, qref, sec_ref, prob_ref, step_badge,
     module_banner, type_header, info_grid, method_box, calc_tip, pitfall_box, orig_problem,
 )
 from svg_diagrams import (
@@ -21,9 +21,24 @@ def build_module_00() -> str:
 
     primes = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,
               101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199]
-    primes_str = " · ".join(str(p) for p in primes)
+    prime_items = "".join(f'<span>{p}</span>' for p in primes)
     sq_items = "".join(f'<span class="sq-chip"><b>{n}²</b>={n*n}</span>' for n in range(2, 31))
-    pow2_items = "".join(f'<span class="sq-chip"><b>2<sup>{k}</sup></b>={1<<k}</span>' for k in range(0, 11))
+    pow2_items = "".join(f'<span class="sq-chip"><b>2<sup>{k}</sup></b>={1<<k}</span>' for k in range(0, 13))
+
+    small_p_rows = []
+    for sp in [5, 7, 11, 13, 17, 19, 23]:
+        pairs, seen = [], set()
+        for a in range(1, sp):
+            inv = pow(a, -1, sp)
+            if a not in seen:
+                pairs.append(f'<span>{a}↔{a}</span>' if a == inv else f'<span><b>{a}</b>↔<b>{inv}</b></span>')
+                seen.add(a)
+                seen.add(inv)
+        small_p_rows.append(
+            f'<tr><th class="c" style="width:11%; background:#FEF2F2; color:#B91C1C;">mod {sp}</th>'
+            f'<td class="inv-pairs">{" &nbsp; ".join(pairs)}</td></tr>'
+        )
+    small_p_table = "".join(small_p_rows)
 
     k_divr = '<span class="kseq"><kbd>A</kbd><span class="karr">→</span><kbd>ALPHA</kbd><span class="kplus">+</span><kbd>÷R</kbd><span class="karr">→</span><kbd>B</kbd><span class="karr">→</span><kbd>=</kbd></span>'
     k_ab = kstep("A", "÷", "B", "=")
@@ -124,7 +139,7 @@ def build_module_00() -> str:
         <td><i>ax</i> ≡ <i>b</i> (mod <i>n</i>)、全部整数解、同余方程组</td>
         <td><strong>一次同余方程 / CRT</strong><br><span class="tiny">原题 2.3 / CRT</span></td>
         <td>先约简 → <i>d</i>=gcd(<i>a,n</i>) 整除 <i>b</i> 同除 <i>d</i> 求逆 → <i>x</i>=<i>x</i><sub>0</sub>+(<i>n</i>/<i>d</i>)<i>t</i></td>
-        <td class="pg-col"><a href="#t2-3">P{{{{P:t2-3}}}}</a></td>
+        <td class="pg-col"><a href="#t2-3">P{{{{P:t2-3}}}}–{{{{P:sec-crt}}}}</a></td>
       </tr>
       <tr>
         <td><span class="pill p-m2">02 模逆</span></td>
@@ -193,50 +208,50 @@ def build_module_00() -> str:
   <div class="page-break"></div>
   <div class="section-bar" id="sec-tools" style="background:#1E293B; margin-bottom:6pt; padding:4.5pt 9pt;">◆ 常用数据表与符号对照（建议与 P3 计算器页一并抽页放桌角）<span class="page-marker">@@ANCHOR:sec-tools@@</span></div>
 
-  <div class="ref-card" id="ref-t1" style="padding:5.5pt 8pt; margin-bottom:6.5pt;">
-    <div class="ref-title" style="margin-bottom:3.5pt; font-size:8.6pt;">表 1：26 英文字母编号与频率速查表（A = 0 ~ Z = 25）</div>
+  <div class="ref-card" id="ref-t1" style="padding:4.5pt 7.5pt; margin-bottom:5pt;">
+    <div class="ref-title" style="margin-bottom:3pt; font-size:8.4pt;">表 1：26 英文字母编号与频率速查表（A = 0 ~ Z = 25）</div>
     <table class="alpha-table">
       <tr>{row1_l}</tr>
       <tr class="num-row">{row1_n}</tr>
       <tr>{row2_l}</tr>
       <tr class="num-row">{row2_n}</tr>
     </table>
-    <div class="freq-bar" style="margin-top:4pt; font-size:7.6pt; gap:3pt;">
-      <strong>高频排序：</strong>
-      <span class="f-hi">1. E(4)</span>&gt;<span class="f-hi">2. T(19)</span>&gt;<span>3. A(0)</span>&gt;<span>4. O(14)</span>&gt;<span>5. I(8)</span>&gt;<span>6. N(13)</span>&gt;<span>7. S(18)</span>&gt;<span>8. H(7)</span>&gt;<span>9. R(17)</span>&gt;<span>10. D(3)</span>&gt;<span>11. L(11)</span>&gt;<span>12. U(20)</span>
+    <div class="freq-bar" style="margin-top:3.5pt; font-size:7pt; gap:2pt;">
+      <strong>高频：</strong>
+      <span class="f-hi">1.E(4)</span>&gt;<span class="f-hi">2.T(19)</span>&gt;<span>3.A(0)</span>&gt;<span>4.O(14)</span>&gt;<span>5.I(8)</span>&gt;<span>6.N(13)</span>&gt;<span>7.S(18)</span>&gt;<span>8.H(7)</span>&gt;<span>9.R(17)</span>&gt;<span>10.D(3)</span>&gt;<span>11.L(11)</span>&gt;<span>12.U(20)</span>
     </div>
   </div>
 
-  <div class="ref-card" id="ref-t2" style="padding:5.5pt 8pt; margin-bottom:6.5pt;">
-    <div class="ref-title" style="margin-bottom:3.5pt; font-size:8.6pt;">表 2：模 26 乘法逆元全表（12 个与 26 互素的数，上下互为逆元）</div>
+  <div class="ref-card" id="ref-t2" style="padding:4.5pt 7.5pt; margin-bottom:5pt;">
+    <div class="ref-title" style="margin-bottom:3pt; font-size:8.4pt;">表 2：模 26 乘法逆元全表（12 个与 26 互素的数，上下互为逆元）</div>
     <table class="inv-table">
       <tr><th class="lbl-col">原数 <i>a</i></th>{inv_top}</tr>
       <tr><td class="lbl-col"><strong>逆元 <i>a</i><sup>−1</sup> mod 26</strong></td>{inv_bot}</tr>
     </table>
-    <div class="tiny-note" style="margin-top:3pt; font-size:7.5pt;">
+    <div class="tiny-note" style="margin-top:2.5pt; font-size:7.3pt;">
       <strong style="color:#B91C1C;">无逆元（14 个）：</strong>所有偶数 &#123;0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24&#125; 及 13（与 26 不互素）。
     </div>
   </div>
 
-  <div class="two-col-tight" style="margin-bottom:6.5pt; gap:6pt;">
-    <div class="ref-card" id="ref-t3" style="flex:1; padding:5.5pt 8pt; margin-bottom:0;">
-      <div class="ref-title" style="margin-bottom:3pt; font-size:8.6pt;">表 3：200 以内素数表（46 个；1 不是素数）</div>
-      <div class="prime-box" style="font-size:7.9pt; line-height:1.58;">{primes_str}</div>
+  <div class="two-col-tight" style="margin-bottom:5pt; gap:5.5pt;">
+    <div class="ref-card" id="ref-t3" style="flex:1; padding:4.5pt 7pt; margin-bottom:0;">
+      <div class="ref-title" style="margin-bottom:2.8pt; font-size:8.4pt;">表 3：200 以内素数表（46 个；1 不是素数）</div>
+      <div class="prime-grid">{prime_items}</div>
     </div>
-    <div class="ref-card" id="ref-t4" style="flex:1.18; padding:5.5pt 8pt; margin-bottom:0;">
-      <div class="ref-title" style="margin-bottom:3pt; font-size:8.6pt;">表 4：常用平方数表（2<sup>2</sup> ~ 30<sup>2</sup>）</div>
-      <div class="sq-grid" style="gap:3pt 3.5pt;">{sq_items}</div>
+    <div class="ref-card" id="ref-t4" style="flex:1.18; padding:4.5pt 7pt; margin-bottom:0;">
+      <div class="ref-title" style="margin-bottom:2.8pt; font-size:8.4pt;">表 4：常用平方数表（2<sup>2</sup> ~ 30<sup>2</sup>）</div>
+      <div class="sq-grid" style="gap:2.5pt 3pt;">{sq_items}</div>
     </div>
   </div>
 
-  <div class="ref-card" style="padding:5pt 8pt; margin-bottom:6.5pt;">
-    <div class="ref-title" style="margin-bottom:3pt; font-size:8.4pt;">表 4 附：2 的幂次速查（配合 BIN 二进制拆大指数为 2 的幂次和）</div>
-    <div class="sq-grid" style="gap:3pt 4pt;">{pow2_items}</div>
+  <div class="ref-card" style="padding:4.2pt 7.5pt; margin-bottom:5pt;">
+    <div class="ref-title" style="margin-bottom:2.5pt; font-size:8.2pt;">表 4 附：2 的幂次速查（2<sup>0</sup> ~ 2<sup>12</sup>，配合 BIN 二进制拆大指数为 2 的幂次和）</div>
+    <div class="sq-grid" style="gap:2.5pt 3.2pt;">{pow2_items}</div>
   </div>
 
-  <div class="ref-card" id="ref-t5" style="padding:6pt 8.5pt; margin-bottom:0; background:#F8FAFC;">
-    <div class="ref-title" style="margin-bottom:4pt; font-size:8.6pt;">表 5：常用数学符号与不同试卷同义记号对照</div>
-    <div class="sym-grid" style="font-size:7.8pt; line-height:1.48; gap:3.5pt 12pt;">
+  <div class="ref-card" id="ref-t5" style="padding:4.8pt 7.5pt; margin-bottom:5pt; background:#F8FAFC;">
+    <div class="ref-title" style="margin-bottom:3pt; font-size:8.4pt;">表 5：常用数学符号与不同试卷同义记号对照</div>
+    <div class="sym-grid" style="font-size:7.4pt; line-height:1.4; gap:2.5pt 10pt;">
       <div class="sym-col">
         <p><b><i>a</i> mod <i>n</i> / ≡：</b>余数取 0~<i>n</i>−1（负数加 <i>n</i> 化正）；<i>a</i> ≡ <i>b</i> (mod <i>n</i>) ⇔ <i>n</i> 整除 <i>a</i>−<i>b</i>。</p>
         <p><b>gcd(<i>a,b</i>)：</b>最大公因子；=1 称<b>互素</b>（如 8 与 9 互素，不要求各自为素数）。</p>
@@ -250,6 +265,14 @@ def build_module_00() -> str:
         <p><b>RSA / 公私钥 / 矩阵：</b>明密文 <b><i>M, C</i> ↔ <i>m, c</i></b>；<b><i>PU</i>=公钥(Public), <i>PR</i>=私钥(Private)</b>；det <i>A</i>=|<i>A</i>|, adj(<i>A</i>) 伴随。</p>
       </div>
     </div>
+  </div>
+
+  <div class="ref-card" id="ref-t6" style="padding:4.5pt 7.5pt; margin-bottom:0; border-color:#FCA5A5;">
+    <div class="ref-title" style="margin-bottom:2.8pt; font-size:8.4pt; color:#B91C1C;">表 6：常用小素数模逆互配表（mod 5 ~ 23 · 模逆 / 一次同余 / ECC / ElGamal 通用）</div>
+    <table class="compact-table" style="margin:0;">
+      <tbody>{small_p_table}</tbody>
+    </table>
+    <div class="tiny-note" style="margin-top:2pt; font-size:7.1pt;">例：<code>3↔4</code> 表示 3<sup>−1</sup>≡4 且 4<sup>−1</sup>≡3；模数 <i>p</i> &gt; 23 时改用 {sec_ref("t2-2", "3列表格法", after="。")}</div>
   </div>
 
   <div class="page-break"></div>
@@ -314,12 +337,12 @@ def build_module_00() -> str:
         <tr><th style="width:16%; padding:2.5pt 4.5pt;">考试模块 / 题型</th><th style="width:44%; padding:2.5pt 4.5pt;">推荐计算器组合动作</th><th style="width:40%; padding:2.5pt 4.5pt;">考场最高频易错点</th></tr>
       </thead>
       <tbody>
-        <tr><td style="padding:2.3pt 4.5pt;"><b>仿射密码</b></td><td style="padding:2.3pt 4.5pt;"><code>CALC</code> 输 <code>aX+b</code> 批量算 → 正数 <code>÷R 26</code> / 负数加 26 化正</td><td style="padding:2.3pt 4.5pt;">解密 <i>C</i>−<i>b</i> 常为负，勿直接对负数按 <code>÷R</code></td></tr>
-        <tr><td style="padding:2.3pt 4.5pt;"><b>Hill 矩阵</b></td><td style="padding:2.3pt 4.5pt;"><code>MENU 4</code> 算 <code>Det</code>、<code>Det×MatA⁻¹</code> 伴随、<code>MatB×MatA</code> 批量乘</td><td style="padding:2.3pt 4.5pt;">求逆必按专用 <code>x⁻¹</code>；完后切回 <code>MENU 1</code></td></tr>
-        <tr><td style="padding:2.3pt 4.5pt;"><b>欧几里得 / 模逆</b></td><td style="padding:2.3pt 4.5pt;"><code>÷R</code> 一步出 <i>q, r</i> + <code>CALC(A−C×B)</code> 算 <i>t</i> 列 + <code>FACT</code> 验 gcd</td><td style="padding:2.3pt 4.5pt;">终值 <i>t</i>&lt;0 必加 <i>m</i> 化正；<code>(a×答案) ÷R m</code> 验余 1</td></tr>
-        <tr><td style="padding:2.3pt 4.5pt;"><b>RSA 算法</b></td><td style="padding:2.3pt 4.5pt;"><code>FACT</code> 拆 <i>n</i> 算 φ(<i>n</i>) + <code>MENU 3(BIN)</code> 拆指数 + 步步 <code>÷R n</code></td><td style="padding:2.3pt 4.5pt;">勿按 <code>Ans</code> 续平方（存商）；私钥模 φ(<i>n</i>)，加解密模 <i>n</i></td></tr>
-        <tr><td style="padding:2.3pt 4.5pt;"><b>椭圆曲线 ECC</b></td><td style="padding:2.3pt 4.5pt;"><code>MENU 7</code> 双函数批量列点；算 2<i>G</i>/3<i>G</i> 后 <code>CALC</code> + <code>÷R p</code> 验点</td><td style="padding:2.3pt 4.5pt;">负分母先加 <i>p</i> 化正再查逆元；验方程后单核 <i>y</i><sub>3</sub> 符号</td></tr>
-        <tr><td style="padding:2.3pt 4.5pt;"><b>DH / ElGamal</b></td><td style="padding:2.3pt 4.5pt;"><code>MENU 3(BIN)</code> + 步步 <code>÷R q</code> 算模幂；反推 <i>k</i> 手输余数累乘 <code>÷R q</code></td><td style="padding:2.3pt 4.5pt;">勿用 <code>MENU 7</code> 硬算大 <i>a<sup>x</sup></i>；ElGamal 密文是 (<i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>)</td></tr>
+        <tr><td style="padding:2.3pt 4.5pt;"><b>仿射密码</b></td><td style="padding:2.3pt 4.5pt;"><code>CALC</code> 输 <code>aX+b</code> 批量算 → 正数 <code class="nw">÷R 26</code> / 负数加 26 化正</td><td style="padding:2.3pt 4.5pt;">解密 <i>C</i>−<i>b</i> 常为负，勿直接对负数按 <code>÷R</code></td></tr>
+        <tr><td style="padding:2.3pt 4.5pt;"><b>Hill 矩阵</b></td><td style="padding:2.3pt 4.5pt;"><code class="nw">MENU 4</code> 算 <code>Det</code>、<code>Det×MatA⁻¹</code> 伴随、<code>MatB×MatA</code> 批量乘</td><td style="padding:2.3pt 4.5pt;">求逆必按专用 <code>x⁻¹</code>；完后切回 <code class="nw">MENU 1</code></td></tr>
+        <tr><td style="padding:2.3pt 4.5pt;"><b>欧几里得 / 模逆</b></td><td style="padding:2.3pt 4.5pt;"><code>÷R</code> 一步出 <i>q, r</i> + <code>CALC(A−C×B)</code> 算 <i>t</i> 列 + <code>FACT</code> 验 gcd</td><td style="padding:2.3pt 4.5pt;">终值 <i>t</i>&lt;0 必加 <i>m</i> 化正；<code class="nw">(a×答案) ÷R m</code> 验余 1</td></tr>
+        <tr><td style="padding:2.3pt 4.5pt;"><b>RSA 算法</b></td><td style="padding:2.3pt 4.5pt;"><code>FACT</code> 拆 <i>n</i> 算 φ(<i>n</i>) + <code class="nw">MENU 3(BIN)</code> 拆指数 + 步步 <code class="nw">÷R n</code></td><td style="padding:2.3pt 4.5pt;">勿按 <code>Ans</code> 续平方（存商）；私钥模 φ(<i>n</i>)，加解密模 <i>n</i></td></tr>
+        <tr><td style="padding:2.3pt 4.5pt;"><b>椭圆曲线 ECC</b></td><td style="padding:2.3pt 4.5pt;"><code class="nw">MENU 7</code> 双函数批量列点；算 2<i>G</i>/3<i>G</i> 后 <code>CALC</code> + <code class="nw">÷R p</code> 验点</td><td style="padding:2.3pt 4.5pt;">负分母先加 <i>p</i> 化正再查逆元；验方程后单核 <i>y</i><sub>3</sub> 符号</td></tr>
+        <tr><td style="padding:2.3pt 4.5pt;"><b>DH / ElGamal</b></td><td style="padding:2.3pt 4.5pt;"><code class="nw">MENU 3(BIN)</code> + 步步 <code class="nw">÷R q</code> 算模幂；反推 <i>k</i> 手输余数累乘 <code class="nw">÷R q</code></td><td style="padding:2.3pt 4.5pt;">勿用 <code class="nw">MENU 7</code> 硬算大 <i>a<sup>x</sup></i>；ElGamal 密文是 (<i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>)</td></tr>
       </tbody>
     </table>
   </div>
@@ -386,16 +409,16 @@ def build_module_01() -> str:
         <ol class="step-list">
           <li><b>分析 <i>b</i>：</b><i>ap</i>+<i>b</i> ≡ <i>aq</i>+<i>b</i> ⇔ <i>ap</i> ≡ <i>aq</i> (mod 26)，碰撞与 <i>b</i> 无关，故 <b><i>b</i> 可任取 0~25</b>。</li>
           <li><b>充分性：</b>若 gcd(<i>a</i>,26)=1，存在逆元 <i>a</i><sup>−1</sup>。由 <i>ap</i> ≡ <i>aq</i> 两边同乘 <i>a</i><sup>−1</sup> 得 <i>p</i> ≡ <i>q</i>，在 0~25 内必有 <i>p</i>=<i>q</i>，故单射可唯一解密。</li>
-          <li><b>必要性（反例构造）：</b>若 <i>d</i> = gcd(<i>a</i>,26) &gt; 1，取不同明文 <b><i>p</i>=0</b> 与 <b><i>q</i> = {frac("26","<i>d</i>")}</b>（1 ≤ <i>q</i> ≤ 13）。则 <i>aq</i> − <i>ap</i> = {frac("<i>a</i>","<i>d</i>")}×26 ≡ 0 (mod 26)，故 <i>E</i>(0)=<i>E</i>(<i>q</i>) 发生碰撞。</li>
+          <li><b>必要性（反例构造）：</b>若 <i>d</i> = gcd(<i>a</i>,26) &gt; 1，取不同明文 <b><i>p</i>=0</b> 与 <b><i>q</i> = 26/<i>d</i></b>（1 ≤ <i>q</i> ≤ 13）。则 <i>aq</i> − <i>ap</i> = (<i>a</i>/<i>d</i>)×26 ≡ 0 (mod 26)，故 <i>E</i>(0)=<i>E</i>(<i>q</i>) 发生碰撞。</li>
         </ol>
       </div>
       <div>
         <div class="sub-h" style="color:{C};">【考法 B】频率分析破译 {prob_ref("p-3-3", "原题 3.3")}</div>
         <ol class="step-list">
-          <li><b>列假设并转编号：</b>默认最高频密文 <i>C</i><sub>1</sub> 对应 <b><i>e</i> (4)</b>，次高频 <i>C</i><sub>2</sub> 对应 <b><i>t</i> (19)</b>（若无解再试其他高频对）{qref("t1-freq")}。</li>
-          <li><b>列方程组消 <i>b</i>：</b>{eq_sys("4<i>a</i> + <i>b</i> ≡ <i>C</i><sub>1</sub> (mod 26)", "19<i>a</i> + <i>b</i> ≡ <i>C</i><sub>2</sub> (mod 26)")} 下减上得 <b>15<i>a</i> ≡ (<i>C</i><sub>2</sub> − <i>C</i><sub>1</sub>) (mod 26)</b>。</li>
-          <li><b>乘逆元求 <i>a</i>：</b>查表 15<sup>−1</sup> ≡ <b>7</b> (mod 26) {qref("t2")}，得 <b><i>a</i> ≡ 7×(<i>C</i><sub>2</sub>−<i>C</i><sub>1</sub>) (mod 26)</b>；检查 gcd(<i>a</i>,26)=1。</li>
-          <li><b>回代求 <i>b</i> 与解密式：</b><i>b</i> ≡ (<i>C</i><sub>1</sub> − 4<i>a</i>) mod 26；查 <i>a</i><sup>−1</sup> {qref("t2")}，写 <i>p</i> ≡ <i>a</i><sup>−1</sup>(<i>C</i> − <i>b</i>) (mod 26)。</li>
+          <li><b>列假设并转编号：</b>默认最高频密文 <i>C</i><sub>1</sub> 对应 <b><i>e</i> (4)</b>，次高频 <i>C</i><sub>2</sub> 对应 <b><i>t</i> (19)</b>（若无解再试其他高频对）{qref("t1-freq", after="。")}</li>
+          <li><b>列方程组消 <i>b</i>：</b>{eq_sys("4<i>a</i> + <i>b</i> ≡ <i>C</i><sub>1</sub> (mod 26)", "19<i>a</i> + <i>b</i> ≡ <i>C</i><sub>2</sub> (mod 26)")} 下减上得 {nw("<b>15<i>a</i> ≡ <i>C</i><sub>2</sub> − <i>C</i><sub>1</sub> (mod 26)</b>。")}</li>
+          <li><b>乘逆元求 <i>a</i>：</b>查表 15<sup>−1</sup> ≡ <b>7</b> (mod 26) {qref("t2", after="，")}得 <b><i>a</i> ≡ 7×(<i>C</i><sub>2</sub>−<i>C</i><sub>1</sub>) (mod 26)</b>；检查 gcd(<i>a</i>,26)=1。</li>
+          <li><b>回代求 <i>b</i> 与解密式：</b><i>b</i> ≡ (<i>C</i><sub>1</sub> − 4<i>a</i>) mod 26；查 <i>a</i><sup>−1</sup> {qref("t2", after="，")}写 <i>p</i> ≡ <i>a</i><sup>−1</sup>(<i>C</i> − <i>b</i>) (mod 26)。</li>
         </ol>
       </div>
     </div>'''
@@ -410,7 +433,7 @@ def build_module_01() -> str:
     p318_sol = f'''
     <p>{step_badge("图① 行列式 & 查逆元", C, L)}det <i>A</i> = 2×22 − 3×1 = 41 ≡ <b>15</b> (mod 26)，gcd(15, 26) = 1 故可逆；查表 {qref("t2")} 或欧几里得（26=15+11, 15=11+4, 11=2×4+3, 4=3+1 回代得 1=7×15−4×26）得 Δ<sup>−1</sup> = 15<sup>−1</sup> ≡ <b>7</b> (mod 26)。</p>
     <p>{step_badge("图② 伴随矩阵口诀", C, L)}主对角 (2, 22) 互换、副对角 (3, 1) 变号 ⇒ adj(<i>A</i>) = {mat2('22','−3','−1','2')}。</p>
-    <p>{step_badge("图③ 乘 Δ⁻¹ 取模", C, L)}<i>A</i><sup>−1</sup> ≡ 7 · {mat2('22','−3','−1','2')} = {mat2('154','−21','−7','14')} ≡ <b>{mat2('24','5','19','14')}</b> (mod 26)（154=5×26+24，−21+26=5，−7+26=19 {qref("c2")}）。</p>
+    <p>{step_badge("图③ 乘 Δ⁻¹ 取模", C, L)}<i>A</i><sup>−1</sup> ≡ 7 · {mat2('22','−3','−1','2')} = {mat2('154','−21','−7','14')} ≡ <b>{mat2('24','5','19','14')}</b> (mod 26)（154=5×26+24，−21+26=5，−7+26=19 {qref("c2", after="）。")}</p>
     <p>{step_badge("图④ 乘法验算", C, L)}按「行×列」左右相乘（如左上 2×24+3×19=105=4×26+1≡1，52=2×26≡0，442=17×26≡0，313=12×26+1≡1）：<br>
     {mat2('2','3','1','22')}{mat2('24','5','19','14')} = {mat2('105','52','442','313')} ≡ {mat2('1','0','0','1')} (mod 26)；&nbsp;
     {mat2('24','5','19','14')}{mat2('2','3','1','22')} = {mat2('53','182','52','365')} ≡ {mat2('1','0','0','1')} (mod 26) ✓。</p>'''
@@ -434,7 +457,7 @@ def build_module_01() -> str:
             "<ul>"
             f"<li><b>字母编号：</b><i>A</i>=0, <i>B</i>=1, …, <i>Z</i>=25（页眉与 {qref('t1')} 可查；先确认题干是否从 0 编起）。</li>"
             "<li><b>单射与碰撞：</b>「单射」= 不同明文加密后不会撞成同一密文（撞车叫「碰撞」，会无法唯一解密）；「模 26 剩余类」即同余的一组数，标准代表取 0~25。</li>"
-            f"<li><b>模 26 逆元：</b>不可除以 <i>a</i>，必须乘 <i>a</i><sup>−1</sup>（仅 gcd(<i>a</i>,26)=1 时存在）{qref('t2')}。</li>"
+            f"<li><b>模 26 逆元：</b>不可除以 <i>a</i>，必须乘 <i>a</i><sup>−1</sup>（仅 gcd(<i>a</i>,26)=1 时存在）{qref('t2', after='。')}</li>"
             "</ul>"
         ),
         svg_affine_pipeline(),
@@ -489,6 +512,7 @@ def build_module_01() -> str:
             "<ul>"
             "<li>26 个字母填入 5×5 = 25 格，故 <b>I 与 J 合并为一格 <code>I/J</code></b>。</li>"
             "<li>按<b>双字母组（每 2 个字母一组）</b>加密和解密。</li>"
+            "<li><b>坐标与解密：</b>方阵按 <code>(行, 列) 1~5</code> 定位；解密将「右移/下移」改为<b>「左移/上移」</b>，矩形不变。</li>"
             "</ul>"
         ),
         method_box(
@@ -509,19 +533,19 @@ def build_module_01() -> str:
                 <p style="margin:0 0 3px 0;"><b>(a) <code>LARGEST</code></b>（①② 无重复字母）<br>
                 <span class="tiny">③ 余下：B C D F H I/J K M N O P Q U V W X Y Z</span></p>
                 <table class="pf-mat">
-                  <tr><td>L</td><td>A</td><td>R</td><td>G</td><td>E</td></tr>
-                  <tr><td>S</td><td>T</td><td>B</td><td>C</td><td>D</td></tr>
+                  <tr><td class="pf-kw">L</td><td class="pf-kw">A</td><td class="pf-kw">R</td><td class="pf-kw">G</td><td class="pf-kw">E</td></tr>
+                  <tr><td class="pf-kw">S</td><td class="pf-kw">T</td><td>B</td><td>C</td><td>D</td></tr>
                   <tr><td>F</td><td>H</td><td>I/J</td><td>K</td><td>M</td></tr>
                   <tr><td>N</td><td>O</td><td>P</td><td>Q</td><td>U</td></tr>
                   <tr><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
                 </table>
               </div>
               <div style="flex:1;">
-                <p style="margin:0 0 3px 0;"><b>(b) <code>OCCURRENCE</code></b> → ①② 去重得 <b><code>OCUREN</code></b><br>
+                <p style="margin:0 0 3px 0;"><b>(b) <code>OCCURRENCE</code></b> → ①② 去重得 <b><code>OCUREN</code></b>（浅青格为关键词）<br>
                 <span class="tiny">③ 余下：A B D F G H I/J K L M P Q S T V W X Y Z</span></p>
                 <table class="pf-mat">
-                  <tr><td>O</td><td>C</td><td>U</td><td>R</td><td>E</td></tr>
-                  <tr><td>N</td><td>A</td><td>B</td><td>D</td><td>F</td></tr>
+                  <tr><td class="pf-kw">O</td><td class="pf-kw">C</td><td class="pf-kw">U</td><td class="pf-kw">R</td><td class="pf-kw">E</td></tr>
+                  <tr><td class="pf-kw">N</td><td>A</td><td>B</td><td>D</td><td>F</td></tr>
                   <tr><td>G</td><td>H</td><td>I/J</td><td>K</td><td>L</td></tr>
                   <tr><td>M</td><td>P</td><td>Q</td><td>S</td><td>T</td></tr>
                   <tr><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
@@ -534,15 +558,21 @@ def build_module_01() -> str:
         '<div class="page-break"></div>',
         orig_problem(
             "3.11(a)", "用指定 Playfair 方阵加密（教材 P61）", "p-3-11",
-            '''使用下列 5×5 方阵（已附行列号 1~5 方便查坐标），加密消息 <code>Must see you over Cadogan West. Coming at once.</code>
-            <table class="pf-mat pf-inline" style="margin:4px 0;">
-              <tr><th class="pf-coord">行\\列</th><th class="pf-coord">1</th><th class="pf-coord">2</th><th class="pf-coord">3</th><th class="pf-coord">4</th><th class="pf-coord">5</th></tr>
-              <tr><th class="pf-coord">1</th><td>M</td><td>F</td><td>H</td><td>I/J</td><td>K</td></tr>
-              <tr><th class="pf-coord">2</th><td>U</td><td>N</td><td>O</td><td>P</td><td>Q</td></tr>
-              <tr><th class="pf-coord">3</th><td>Z</td><td>V</td><td>W</td><td>X</td><td>Y</td></tr>
-              <tr><th class="pf-coord">4</th><td>E</td><td>L</td><td>A</td><td>R</td><td>G</td></tr>
-              <tr><th class="pf-coord">5</th><td>D</td><td>S</td><td>T</td><td>B</td><td>C</td></tr>
-            </table>''',
+            '''<div class="pf-prob-row">
+              <table class="pf-mat pf-inline" style="margin:2px 0;">
+                <tr><th class="pf-coord pf-corner">行/列</th><th class="pf-coord">1</th><th class="pf-coord">2</th><th class="pf-coord">3</th><th class="pf-coord">4</th><th class="pf-coord">5</th></tr>
+                <tr><th class="pf-coord">1</th><td>M</td><td>F</td><td>H</td><td>I/J</td><td>K</td></tr>
+                <tr><th class="pf-coord">2</th><td>U</td><td>N</td><td>O</td><td>P</td><td>Q</td></tr>
+                <tr><th class="pf-coord">3</th><td>Z</td><td>V</td><td>W</td><td>X</td><td>Y</td></tr>
+                <tr><th class="pf-coord">4</th><td>E</td><td>L</td><td>A</td><td>R</td><td>G</td></tr>
+                <tr><th class="pf-coord">5</th><td>D</td><td>S</td><td>T</td><td>B</td><td>C</td></tr>
+              </table>
+              <div class="pf-prob-text">
+                使用左侧 5×5 方阵（已附行列号 <code>1~5</code> 方便定位坐标），加密消息：<br>
+                <code>Must see you over Cadogan West. Coming at once.</code><br>
+                <span class="tiny">提示：坐标写成 <code>(行, 列)</code>，规则色标与上一页三图严格一致（<span class="pf-r1">①同行右移</span> / <span class="pf-r2">②同列下移</span> / <span class="pf-r3">③矩形换列</span>）。</span>
+              </div>
+            </div>''',
             f'''
             <p>{step_badge("P{{P:t1-2}}·分组① 清理", C, L)}去空格标点大写得 37 字母 <code>MUSTSEEYOUOVERCADOGANWESTCOMINGATONCE</code>。<br>
             {step_badge("P{{P:t1-2}}·分组②③④ 切组补X", C, L)}连续两两切分：<code>MU ST SE EY OU OV ER CA DO GA NW ES TC OM IN GA TO NC E</code>（无组内重复，两 S 跨组不插 X；末尾落单 <code>E</code> 补 <code>X</code> 成 <code>EX</code>，共 19 组）。</p>
@@ -570,7 +600,14 @@ def build_module_01() -> str:
             '<br>• <b>同列：</b>各自<b>向上</b>移 1 格（第 1 行循环回第 5 行）；'
             '<br>• <b>不同行列（矩形）：</b>规则不变，仍为「保各自的行，换对方的列」。</li>'
             '<li><b>后处理还原：</b>拼接双字母组，按英文语义去掉用于拆重或末尾补齐的填充字母 <code>X</code>，并确定 <code>I/J</code>。</li>'
-            '</ol>',
+            '</ol>'
+            '<div class="worked-strip" style="background:#F0FDFA; border-color:#5EEAD4; border-left-color:#0F766E;">'
+            '<b>【解密逆推示范（沿用上方 5×5 方阵，还原前 3 组密文 <code>UZ TB DL</code>）】</b><br>'
+            '• <code>UZ</code>：U(2,1), Z(3,1) <span class="pf-r2">同列上移</span> → M(1,1), U(2,1) ⇒ <b><code>MU</code></b>；&nbsp;&nbsp;'
+            '• <code>TB</code>：T(5,3), B(5,4) <span class="pf-r1">同行左移</span> → S(5,2), T(5,3) ⇒ <b><code>ST</code></b>；<br>'
+            '• <code>DL</code>：D(5,1), L(4,2) <span class="pf-r3">矩形换列</span>（保行换列）→ S(5,2), E(4,1) ⇒ <b><code>SE</code></b>；&nbsp;&nbsp;'
+            '拼接得 <code>MUSTSE…</code>（与原明文一致 ✓）。'
+            '</div>',
             C
         ),
 
@@ -585,7 +622,7 @@ def build_module_01() -> str:
             f"<ul>"
             f"<li><b>二阶行列式与伴随：</b>det {mat2('<i>a</i>','<i>b</i>','<i>c</i>','<i>d</i>')} = <i>ad</i>−<i>bc</i>；adj = 主对角互换、副对角变号。</li>"
             f"<li><b>可逆条件：</b>模 26 下需 <b>gcd(det <i>A</i>, 26) = 1</b>（不是 det <i>A</i> ≠ 0）。</li>"
-            f"<li><b>二阶矩阵乘法（行×列）：</b>{mat2('<i>a</i>','<i>b</i>','<i>c</i>','<i>d</i>')}{mat2('<i>e</i>','<i>f</i>','<i>g</i>','<i>h</i>')} = {mat2('<i>ae</i>+<i>bg</i>','<i>af</i>+<i>bh</i>','<i>ce</i>+<i>dg</i>','<i>cf</i>+<i>dh</i>')}。</li>"
+            f"<li><b>乘法（行×列）：</b>{mat2('<i>a</i>','<i>b</i>','<i>c</i>','<i>d</i>')}{mat2('<i>e</i>','<i>f</i>','<i>g</i>','<i>h</i>')} = {nw(mat2('<i>ae</i>+<i>bg</i>','<i>af</i>+<i>bh</i>','<i>ce</i>+<i>dg</i>','<i>cf</i>+<i>dh</i>') + '。')}</li>"
             f"</ul>"
         ),
         f'<div id="m1-3">{svg_hill_matrix()}</div>',

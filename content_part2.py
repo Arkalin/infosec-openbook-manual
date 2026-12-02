@@ -1,9 +1,9 @@
 """Module 02 (Modular Inverse & Number Theory) and Module 03 (RSA Algorithm)."""
 from helpers import (
-    kbd, kstep, frac, qref, sec_ref, prob_ref, step_badge,
+    kbd, kstep, frac, nw, math_sym, qref, sec_ref, prob_ref, step_badge,
     module_banner, type_header, info_grid, method_box, calc_tip, pitfall_box, orig_problem,
 )
-from svg_diagrams import svg_egcd_table_flow, svg_fast_modexp, svg_rsa_flow
+from svg_diagrams import svg_gcd_relay, svg_egcd_table_flow, svg_fast_modexp, svg_rsa_flow, svg_rsa_modes
 
 
 def build_module_02() -> str:
@@ -41,6 +41,7 @@ def build_module_02() -> str:
             "<ul><li>要求「使用欧几里得算法（辗转相除法）计算 gcd(<i>a</i>, <i>b</i>)」。</li><li>也是扩展欧几里得求逆元的第一阶段。</li></ul>",
             "<ul><li>递推依据：若 <i>a</i> = <i>qb</i> + <i>r</i>，则 <b>gcd(<i>a</i>, <i>b</i>) = gcd(<i>b</i>, <i>r</i>)</b>（能同时整除 <i>a, b</i> 的整数必整除 <i>r</i> = <i>a</i>−<i>qb</i>，反之亦然）。</li></ul>"
         ),
+        svg_gcd_relay(),
         method_box(
             f'连续带余除法 3 步流程 {prob_ref("p-2-12", "原题 2.12(a)", show_page=False)}',
             '<ol class="step-list">'
@@ -58,12 +59,12 @@ def build_module_02() -> str:
             <p><b>递推依据：</b>若 <i>a</i> = <i>qb</i> + <i>r</i>，则同时整除 <i>a, b</i> 的整数必整除 <i>r</i> = <i>a</i> − <i>qb</i>，反之亦然，故 gcd(<i>a</i>, <i>b</i>) = gcd(<i>b</i>, <i>r</i>)。</p>
             <div class="eq-block">
               24140 = 1 × 16762 + 7378 <span class="eq-note">{step_badge("步骤①", C, L)}大数 24140 在左、小数 16762 在右</span><br>
-              16762 = 2 × 7378 + 2006  <span class="eq-note">{step_badge("步骤②", C, L)}顺移接力：除数 16762 移左，余数 7378 作新除数</span><br>
-              &nbsp;7378 = 3 × 2006 + 1360<br>
-              &nbsp;2006 = 1 × 1360 + 646<br>
-              &nbsp;1360 = 2 × 646 + 68<br>
-              &nbsp;&nbsp;646 = 9 × 68 + <b>34</b> <span class="eq-note">← 最后一个非零余数 = gcd</span><br>
-              &nbsp;&nbsp;&nbsp;68 = 2 × 34 + 0 <span class="eq-note">{step_badge("步骤③", C, L)}余数为 0 停止</span>
+              16762 = 2 × &nbsp;7378 + 2006 <span class="eq-note">{step_badge("步骤②", C, L)}顺移接力：除数 16762 移左，余数 7378 作新除数</span><br>
+              &nbsp;7378 = 3 × &nbsp;2006 + 1360<br>
+              &nbsp;2006 = 1 × &nbsp;1360 + &nbsp;646<br>
+              &nbsp;1360 = 2 × &nbsp;&nbsp;646 + &nbsp;&nbsp;68<br>
+              &nbsp;&nbsp;646 = 9 × &nbsp;&nbsp;&nbsp;68 + &nbsp;&nbsp;<b>34</b> <span class="eq-note">← 最后一个非零余数 = gcd</span><br>
+              &nbsp;&nbsp;&nbsp;68 = 2 × &nbsp;&nbsp;&nbsp;34 + &nbsp;&nbsp;&nbsp;0 <span class="eq-note">{step_badge("步骤③", C, L)}余数为 0 停止</span>
             </div>
             <p><b>检验：</b>24140 = 34 × 710，16762 = 34 × 493，gcd(710, 493) = 1 ✓。</p>''',
             "<b>gcd(24140, 16762) = 34</b>",
@@ -196,7 +197,7 @@ def build_module_02() -> str:
                   <li><b>画运算表</b>（ℤ<sub>3</sub>, ℤ<sub>4</sub>, ℤ<sub>5</sub> 等小集合直接列出类似九九乘法表的运算表，又称凯莱表）。</li>
                   <li><b>模 <i>n</i> 加法：</b>(ℤ<sub><i>n</i></sub>, +) 恒构成<b>交换群</b>（单位元 0；<i>a</i> 的逆元为 (<i>n</i>−<i>a</i>) mod <i>n</i>）。</li>
                   <li><b>含 0 的模 <i>n</i> 乘法：</b>因 0·<i>x</i> ≡ 0 ≠ 1，<b>0 无乘法逆元</b>，直接判<b>不构成群</b>。</li>
-                  <li><b>去掉 0 后（ℤ<sub><i>n</i></sub> ∖ &#123;0&#125;）：</b><b>仅 <i>n</i> 为素数</b>时构成乘法群；若 <i>n</i> 为合数（如去掉 0 的 &#123;1,2,3&#125; 模 4），写两理由：① <b>不封闭</b>（两非零数相乘取模变 0，称零因子，如 2×2≡0 ∉ 集合）；② <b>不互素元无逆元</b>（2 无逆元）。而 <b>ℤ<sub><i>n</i></sub><sup>*</sup></b>（与 <i>n</i> 互素集合）对任意 <i>n</i>≥2 恒为乘法交换群。</li>
+                  <li><b>去掉 0 后（ℤ<sub><i>n</i></sub> ∖ &#123;0&#125;）：</b><b>仅 <i>n</i> 为素数</b>时构成乘法群；若 <i>n</i> 为合数（如去掉 0 的 &#123;1,2,3&#125; 模 4），写两理由：① <b>不封闭</b>（两非零数相乘取模变 0，称零因子，如 2×2≡0 {math_sym("∉")} 集合）；② <b>不互素元无逆元</b>（2 无逆元）。而 <b>ℤ<sub><i>n</i></sub><sup>*</sup></b>（与 <i>n</i> 互素集合）对任意 <i>n</i>≥2 恒为乘法交换群。</li>
                 </ol>
               </div>
             </div>''',
@@ -247,14 +248,55 @@ def build_module_02() -> str:
             <p style="margin:0 0 3px 0;"><b>适用：</b>联立方程 <i>x</i> ≡ <i>a</i><sub>1</sub> (mod <i>m</i><sub>1</sub>), <i>x</i> ≡ <i>a</i><sub>2</sub> (mod <i>m</i><sub>2</sub>), …, <i>x</i> ≡ <i>a<sub>k</sub></i> (mod <i>m<sub>k</sub></i>)（模数 <i>m<sub>i</sub></i> 两两互素）。</p>
             <ol class="step-list">
               <li><b>算总模数与各分模积：</b><i>M</i> = <i>m</i><sub>1</sub><i>m</i><sub>2</sub>…<i>m<sub>k</sub></i>；对每一项算 <b><i>M<sub>i</sub></i> = <i>M</i> / <i>m<sub>i</sub></i></b>。</li>
-              <li><b>逐项求模逆元：</b>求 <b><i>y<sub>i</sub></i> ≡ <i>M<sub>i</sub></i><sup>−1</sup> (mod <i>m<sub>i</sub></i>)</b>（先算 <i>M<sub>i</sub></i> mod <i>m<sub>i</sub></i> 化小，再查表或用 {sec_ref("t2-2", "3列表格法")}）。</li>
+              <li><b>逐项求模逆元：</b>求 <b><i>y<sub>i</sub></i> ≡ <i>M<sub>i</sub></i><sup>−1</sup> (mod <i>m<sub>i</sub></i>)</b>（先算 <i>M<sub>i</sub></i> mod <i>m<sub>i</sub></i> 化小，再查表或用 {sec_ref("t2-2", "3列表格法", after="）。")}</li>
               <li><b>合并并取模：</b><b><i>x</i><sub>0</sub> ≡ (<i>a</i><sub>1</sub><i>M</i><sub>1</sub><i>y</i><sub>1</sub> + <i>a</i><sub>2</sub><i>M</i><sub>2</sub><i>y</i><sub>2</sub> + … + <i>a<sub>k</sub>M<sub>k</sub>y<sub>k</sub></i>) mod <i>M</i></b>，全部整数解 <b><i>x</i> = <i>x</i><sub>0</sub> + <i>Mt</i> (<i>t</i> ∈ ℤ)</b>。</li>
             </ol>
             <p style="margin:3px 0 0 0; background:#EFF6FF; padding:3pt 6pt; border-radius:4pt;">
               <b>算例：</b>解 <i>x</i> ≡ 2 (mod 3), <i>x</i> ≡ 3 (mod 5), <i>x</i> ≡ 2 (mod 7)。<br>
               <i>M</i> = 3×5×7 = <b>105</b>；<i>M</i><sub>1</sub>=35, <i>M</i><sub>2</sub>=21, <i>M</i><sub>3</sub>=15。化简求逆：35≡2 (mod 3) ⇒ <i>y</i><sub>1</sub>=<b>2</b>；21≡1 (mod 5) ⇒ <i>y</i><sub>2</sub>=<b>1</b>；15≡1 (mod 7) ⇒ <i>y</i><sub>3</sub>=<b>1</b>。<br>
-              合并：<i>x</i><sub>0</sub> ≡ 2×35×2 + 3×21×1 + 2×15×1 = 140 + 63 + 30 = 233 ≡ <b>23</b> (mod 105) {qref("c1")}。验算：23 mod 3=2，mod 5=3，mod 7=2 ✓。
+              合并：<i>x</i><sub>0</sub> ≡ 2×35×2 + 3×21×1 + 2×15×1 = 140 + 63 + 30 = 233 ≡ <b>23</b> (mod 105) {qref("c1", after="。")}验算：23 mod 3=2，mod 5=3，mod 7=2 ✓。
             </p>''',
+            C, sec_id="sec-crt"
+        ),
+        method_box(
+            "拓展速查：群 → 交换群 → 环 → 域 递进判定表（防概念辨析丢分）",
+            '''
+            <table class="compact-table" style="margin:0;">
+              <thead>
+                <tr>
+                  <th style="width:18%;">代数结构</th>
+                  <th style="width:14%;">运算数</th>
+                  <th style="width:42%;">在上级基础上新增的核心条件</th>
+                  <th style="width:26%;">典型模运算例 / 反例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>群 (<i>G</i>, ∘)</b></td>
+                  <td class="c">1 种</td>
+                  <td>封闭性 + 结合律 + 单位元 + 每个元素均有逆元（4 公理）</td>
+                  <td>(ℤ<sub><i>n</i></sub>, +) 是群；(ℤ<sub><i>n</i></sub>, ×) 含 0 非群</td>
+                </tr>
+                <tr>
+                  <td><b>交换群（阿贝尔群）</b></td>
+                  <td class="c">1 种</td>
+                  <td>群 + <b>交换律</b>（<i>a</i>∘<i>b</i> = <i>b</i>∘<i>a</i>）</td>
+                  <td>(ℤ<sub><i>n</i></sub>, +)、(ℤ<sub><i>n</i></sub><sup>*</sup>, ×) 恒为交换群</td>
+                </tr>
+                <tr>
+                  <td><b>环 (<i>R</i>, +, ×)</b></td>
+                  <td class="c">2 种</td>
+                  <td>(<i>R</i>, +) 是交换群 + 乘法封闭/结合 + 乘法对加法分配律</td>
+                  <td>(ℤ<sub><i>n</i></sub>, +, ×) 对任意 <i>n</i>≥2 都是交换环</td>
+                </tr>
+                <tr>
+                  <td><b>域 / 有限域 GF(<i>p</i>)</b></td>
+                  <td class="c">2 种</td>
+                  <td>交换环 + 乘法单位元 1 + <b>所有非零元均有乘法逆元</b>（无零因子）</td>
+                  <td>ℤ<sub><i>p</i></sub>（<b><i>p</i> 为素数</b>）是域；ℤ<sub>4</sub>, ℤ<sub>6</sub> 非域</td>
+                </tr>
+              </tbody>
+            </table>''',
             C
         ),
         '</section>',
@@ -299,11 +341,11 @@ def build_module_03() -> str:
           </div>
           <div class="concept-card" id="m3-phi" style="border-top: 3px solid {C};">
             <div class="cc-title">② 欧拉函数 φ(<i>n</i>) 公式 {prob_ref("p-2-27", "2.27(c)", show_page=False)}</div>
-            <div class="cc-body"><b>φ(<i>n</i>) = <i>n</i>·∏(1 − 1/<i>p<sub>i</sub></i>)</b>（∏ 为连乘，<i>p<sub>i</sub></i> <b>只取互不相同的质因子</b> {qref("c3")}{qref("t3")}）。<br>• 素数 φ(<i>p</i>)=<i>p</i>−1；素数幂 φ(<i>p<sup>k</sup></i>)=<i>p<sup>k</sup></i>−<i>p</i><sup><i>k</i>−1</sup><br>• 例：12=2²×3 ⇒ 12×(1−1/2)×(1−1/3)=<b>4</b>（勿乘两次 1−1/2）。</div>
+            <div class="cc-body"><b>φ(<i>n</i>) = <i>n</i>·∏(1 − 1/<i>p<sub>i</sub></i>)</b>（∏ 为连乘，<i>p<sub>i</sub></i> <b>只取互异质因子</b>，用 {qref("c3")}{qref("t3", after="）。")}<br>• 素数 φ(<i>p</i>)=<i>p</i>−1；素数幂 φ(<i>p<sup>k</sup></i>)=<i>p<sup>k</sup></i>−<i>p</i><sup><i>k</i>−1</sup><br>• 例：12=2²×3 ⇒ 12×(1−1/2)×(1−1/3)=<b>4</b>（勿乘两次 1−1/2）。</div>
           </div>
           <div class="concept-card" id="m3-fermat" style="border-top: 3px solid #15803D;">
             <div class="cc-title">③ 费马小定理降幂 {prob_ref("p-2-20", "2.20", show_page=False)}</div>
-            <div class="cc-body"><b><i>p</i> 为素数</b> {qref("t3")} 且 gcd(<i>a</i>,<i>p</i>)=1 时，<b><i>a</i><sup><i>p</i>−1</sup> ≡ 1 (mod <i>p</i>)</b>，指数对 (<i>p</i>−1) 取余。<br>• <b>预处理：</b><i>a</i> ≥ <i>p</i> 先算 <i>a</i> mod <i>p</i>；若 <i>p</i> 整除 <i>a</i> 结果直接为 <b>0</b>。<br>• 合数模改用 {sec_ref("sec-euler-ext", "欧拉定理降幂")}。</div>
+            <div class="cc-body"><b><i>p</i> 为素数且 gcd(<i>a</i>, <i>p</i>) = 1</b> 时，<b><i>a</i><sup><i>p</i>−1</sup> ≡ 1 (mod <i>p</i>)</b>，指数对 (<i>p</i>−1) 取余 {qref("t3", after="。")}<br>• <b>预处理：</b><i>a</i> ≥ <i>p</i> 先算 <i>a</i> mod <i>p</i>；若 <i>p</i> 整除 <i>a</i> 结果直接为 <b>0</b>。<br>• 合数模改用 {sec_ref("sec-euler-ext", "欧拉定理降幂", after="。")}</div>
           </div>
         </div>''',
 
@@ -338,12 +380,12 @@ def build_module_03() -> str:
             "<li>若题目不给 <i>e</i> 要求自选，取满足 1 &lt; <i>e</i> &lt; φ(<i>n</i>) 且 gcd(<i>e</i>, φ)=1 的小奇数（如 3, 5, 7, 17）。</li>"
             "</ul>",
             "<ul>"
-            f"<li><b>公钥 (<i>e, n</i>)</b>，<b>私钥 (<i>d, n</i>)</b>（确认 <i>p, q</i> 为素数 {qref('t3')}）。</li>"
-            f"<li>核心操作：① 模 φ(<i>n</i>) 用 {sec_ref('t2-2', '3列表格法')} 求逆得 <i>d</i>；② 模 <i>n</i> 用 {sec_ref('sec-modexp', '反复平方法')} 求幂 {qref('c4')}{qref('t4')}{qref('c1')}。</li>"
+            f"<li><b>公钥 (<i>e, n</i>)</b>，<b>私钥 (<i>d, n</i>)</b>（确认 <i>p, q</i> 为素数 {qref('t3', after='）。')}</li>"
+            f"<li>核心操作：① 模 φ(<i>n</i>) 用 {sec_ref('t2-2', '3列表格法')} 求逆得 <i>d</i>；② 模 <i>n</i> 用 {sec_ref('sec-modexp', '反复平方法')} 求幂 {qref('c4')}{qref('c1', after='。')}</li>"
             "</ul>"
         ),
         f'<div id="m3-rsa">{svg_rsa_flow()}</div>',
-        pitfall_box("① <b>核心易错点：</b>求私钥 <i>d</i> 满足 <i>ed</i> ≡ 1 (<b>mod φ(<i>n</i>)</b>)，不要模成 <i>n</i>；加密 <i>M<sup>e</sup></i> 与解密 <i>C<sup>d</sup></i> 模的才是 <b><i>n</i></b>。<br>② <b>验算步骤：</b>算完 <i>d</i> 检验 (<i>e×d</i>) mod φ(<i>n</i>) = 1；解密完检查是否严格恢复原明文 <i>M</i>（破译题将 <i>M</i> 代回 <i>M<sup>e</sup></i> mod <i>n</i> 验是否等于 <i>C</i>）。<br>③ <b>边界情况：</b>即使 gcd(<i>M, n</i>) ≠ 1（如 9.3 中 <i>M</i>=5, <i>n</i>=35），RSA 照常加解密。"),
+        pitfall_box("① <b>核心易错点：</b>求私钥 <i>d</i> 满足 <i>ed</i> ≡ 1 (<b>mod φ(<i>n</i>)</b>)，不要模成 <i>n</i>；加密 <i>M<sup>e</sup></i> 与解密 <i>C<sup>d</sup></i> 模的才是 <b><i>n</i></b>。<br>② <b>验算步骤：</b>算完 <i>d</i> 检验 (<i>e×d</i>) mod φ(<i>n</i>) = 1；解密完检查是否严格恢复原明文 <i>M</i>（破译题将 <i>M</i> 代回 <i>M<sup>e</sup></i> mod <i>n</i> 验回 <i>C</i>）。<br>③ <b>边界情况：</b>即使 gcd(<i>M, n</i>) ≠ 1（如 9.3 中 <i>M</i>=5, <i>n</i>=35），RSA 照常加解密。"),
         orig_problem(
             "9.2(a)、(c)", "RSA 加密与解密（教材 P198）", "p-9-2",
             "对下列参数，分别求出 RSA 公钥、私钥，并完成明文 <i>M</i> 的加密和对应密文的解密：<br>(a) <i>p</i> = 3, <i>q</i> = 11, <i>e</i> = 7, <i>M</i> = 5；&nbsp;&nbsp;(c) <i>p</i> = 7, <i>q</i> = 11, <i>e</i> = 17, <i>M</i> = 8。",
@@ -356,7 +398,7 @@ def build_module_03() -> str:
             <hr class="sol-div">
             <p><b>【小题 (c)】<i>p</i> = 7, <i>q</i> = 11, <i>e</i> = 17, <i>M</i> = 8</b></p>
             <p>{step_badge("图①② 算 n 与 φ(n)", C, L)}<i>n</i> = 7 × 11 = <b>77</b>，φ(<i>n</i>) = (7−1)(11−1) = <b>60</b>；gcd(17, 60) = 1 有效。</p>
-            <p>{step_badge("图③ 求 d (mod φ)", "#1D4ED8", "#EFF6FF")}3 列表格法解 17<i>d</i> ≡ 1 (mod 60)（递推 <i>t</i><sub>本</sub>=<i>t</i><sub>上上</sub>−<i>q</i>·<i>t</i><sub>上</sub>）：{rsa92c_tbl}
+            <p>{step_badge("图③ 求 d (mod φ)", "#1D4ED8", "#EFF6FF")}3 列表格法解 17<i>d</i> ≡ 1 (mod 60)（横向紧缩版，从左向右递推 <i>t</i><sub>本</sub>=<i>t</i><sub>左左</sub>−<i>q</i>·<i>t</i><sub>左</sub>，同 {sec_ref("t2-2", "3列表格法", after="）：")}{rsa92c_tbl}
             化正得 <i>d</i> = −7 + 60 = <b>53</b>（检：17×53 = 901 = 15×60 + 1 ✓）。公钥 (17, 77)，私钥 (53, 77)。</p>
             <p>{step_badge("图④ 加密 (mod n)", "#15803D", "#F0FDF4")}<i>C</i> = 8<sup>17</sup> mod 77（拆 2 的幂和 17=16+1，步步平方取模 {sec_ref("sec-modexp", "反复平方法")}）：<br>
             8<sup>2</sup>=64；8<sup>4</sup>≡64<sup>2</sup>=4096=53×77+15≡15；8<sup>8</sup>≡15<sup>2</sup>=225=2×77+71≡71；8<sup>16</sup>≡71<sup>2</sup>=5041=65×77+36≡36 ⇒ <i>C</i> ≡ 36×8 = 288 = 3×77+57 ≡ <b>57</b> (mod 77)。</p>
@@ -400,6 +442,7 @@ def build_module_03() -> str:
             '</ul>',
             C
         ),
+        svg_rsa_modes(),
         '</section>',
     ]
     return "\n".join(parts)

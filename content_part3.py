@@ -1,41 +1,37 @@
 """Module 04 (Elliptic Curve Arithmetic), Module 05 (Diffie-Hellman), and Module 06 (ElGamal & Master Index)."""
 from helpers import (
-    kbd, kstep, qref, sec_ref, prob_ref, step_badge,
+    kbd, kstep, nw, qref, sec_ref, prob_ref, step_badge,
     module_banner, type_header, info_grid, method_box, calc_tip, pitfall_box, orig_problem,
 )
-from svg_diagrams import svg_ecc_geometry, svg_dh_sequence, svg_elgamal_flow
+from svg_diagrams import svg_ecc_geometry, svg_dh_sequence, svg_dh_mitm, svg_elgamal_flow
 
 
-def _build_ecc_inv_bonus(color: str) -> str:
-    """Programmatically verified small-prime modular inverse cheat table for ECC slopes + ECDH/ECC enc."""
-    primes = [7, 11, 13, 17, 19, 23]
-    rows_html = []
-    for p in primes:
-        pairs = []
-        seen = set()
-        for a in range(1, p):
-            inv = pow(a, -1, p)
-            if a not in seen:
-                if a == inv:
-                    pairs.append(f'<span>{a}↔{a}</span>')
-                else:
-                    pairs.append(f'<span><b>{a}</b>↔<b>{inv}</b></span>')
-                seen.add(a)
-                seen.add(inv)
-        rows_html.append(
-            f'<tr><th class="c" style="width:13%; background:#FEF2F2; color:#B91C1C;">mod {p}</th>'
-            f'<td class="inv-pairs">{" &nbsp; ".join(pairs)}</td></tr>'
-        )
+def _build_ecdh_ecc_bonus(color: str) -> str:
+    """ECDH & ECC encryption/decryption formulas with worked numeric examples reusing E_11(1,6)."""
     return method_box(
-        "常用小素数模逆速查表（mod 7~23） &amp; ECDH / ECC 加解密公式",
+        "ECDH 密钥交换 &amp; ECC 加解密公式（附 E₁₁(1, 6) 完整数字算例）",
         f'''
-        <p id="ref-ecc-inv" style="margin:0 0 3px 0;"><b>① 小素数乘法逆元互配表（例 <code>3↔4</code> 表示 3<sup>−1</sup>=4 且 4<sup>−1</sup>=3；若 <i>p</i> &gt; 23 改用 {sec_ref("t2-2", "3列表格法")}）：</b><span class="page-marker">@@ANCHOR:ref-ecc-inv@@</span></p>
-        <table class="compact-table" style="margin-bottom:4pt;">
-          <tbody>{"".join(rows_html)}</tbody>
-        </table>
-        <p style="margin:0 0 2.5pt 0;"><b>② ECDH 密钥交换：</b>公开 <i>E<sub>p</sub></i>(<i>a, b</i>) 与基点 <i>G</i>：甲选私钥 <i>n<sub>A</sub></i> 算公钥 <b><i>P<sub>A</sub></i> = <i>n<sub>A</sub>G</i></b>，乙选 <i>n<sub>B</sub></i> 算 <b><i>P<sub>B</sub></i> = <i>n<sub>B</sub>G</i></b>；互换公钥后算共享点 <b><i>K</i> = <i>n<sub>A</sub>P<sub>B</sub></i> = <i>n<sub>B</sub>P<sub>A</sub></i> = (<i>n<sub>A</sub>n<sub>B</sub></i>)<i>G</i></b>（双方坐标必须一致）。</p>
-        <p style="margin:0;"><b>③ ECC 加密与解密：</b>接收方公钥 <i>P<sub>B</sub></i> = <i>n<sub>B</sub>G</i>。加密明文点 <i>P<sub>m</sub></i>（选随机整数 <i>k</i>）得密文对 <b><i>C</i> = (<i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>) = (<i>kG</i>, <i>P<sub>m</sub></i> + <i>kP<sub>B</sub></i>)</b>；解密用点减法 <b><i>P<sub>m</sub></i> = <i>C</i><sub>2</sub> − <i>n<sub>B</sub>C</i><sub>1</sub> = <i>C</i><sub>2</sub> + (−<i>n<sub>B</sub>C</i><sub>1</sub>)</b>。</p>
-        ''',
+        <p style="margin:0 0 3.5pt 0;"><b>【小素数模逆速查入口】</b>计算斜率 λ 分母逆元时，<i>p</i> ≤ 23 直接查桌角 {qref("ecc-inv")}；若 <i>p</i> &gt; 23 改用 {sec_ref("t2-2", "3列表格法", after="。")}</p>
+        <div class="steps-2col">
+          <div>
+            <div class="sub-h" style="color:{color};">① ECDH 密钥交换（与 DH 逻辑完全平行）</div>
+            <p style="margin:0 0 3pt 0;">公开 <i>E<sub>p</sub></i>(<i>a, b</i>) 与基点 <i>G</i>：甲选私钥 <i>n<sub>A</sub></i> 算公钥 <b><i>P<sub>A</sub></i> = <i>n<sub>A</sub>G</i></b>，乙选 <i>n<sub>B</sub></i> 算 <b><i>P<sub>B</sub></i> = <i>n<sub>B</sub>G</i></b>；互换公钥后算共享点 <b><i>K</i> = <i>n<sub>A</sub>P<sub>B</sub></i> = <i>n<sub>B</sub>P<sub>A</sub></i> = (<i>n<sub>A</sub>n<sub>B</sub></i>)<i>G</i></b>（双方坐标必一致）。</p>
+            <div class="worked-strip" style="background:#FEF2F2; border-color:#FCA5A5; border-left-color:{color};">
+              <b>算例（沿用 10.14：<i>E</i><sub>11</sub>(1,6), <i>G</i>=(2,7)）：</b><br>
+              甲选 <i>n<sub>A</sub></i>=2 ⇒ <i>P<sub>A</sub></i>=2<i>G</i>=<b>(5, 2)</b>；乙选 <i>n<sub>B</sub></i>=3 ⇒ <i>P<sub>B</sub></i>=3<i>G</i>=<b>(8, 3)</b>。<br>
+              甲算 <i>K</i>=2<i>P<sub>B</sub></i>=倍点(8,3)：λ=(3×64+1)·6<sup>−1</sup>≡6×2≡<b>1</b>，<i>x</i><sub>3</sub>=1−16≡<b>7</b>，<i>y</i><sub>3</sub>=1(8−7)−3≡<b>9</b> ⇒ <b><i>K</i> = (7, 9)</b>（乙算 3<i>P<sub>A</sub></i>=6<i>G</i>=(7,9) ✓）。
+            </div>
+          </div>
+          <div>
+            <div class="sub-h" style="color:#0F766E;">② ECC 加密与解密（类比 ElGamal 点运算版）</div>
+            <p style="margin:0 0 3pt 0;">接收方公钥 <i>P<sub>B</sub></i> = <i>n<sub>B</sub>G</i>。加密明文点 <i>P<sub>m</sub></i>（选随机数 <i>k</i>）得密文点对 <b><i>C</i> = (<i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>) = (<i>kG</i>, <i>P<sub>m</sub></i> + <i>kP<sub>B</sub></i>)</b>；解密用点减法 <b><i>P<sub>m</sub></i> = <i>C</i><sub>2</sub> − <i>n<sub>B</sub>C</i><sub>1</sub> = <i>C</i><sub>2</sub> + (−<i>n<sub>B</sub>C</i><sub>1</sub>)</b>。</p>
+            <div class="worked-strip" style="background:#F0FDFA; border-color:#5EEAD4; border-left-color:#0F766E;">
+              <b>算例（<i>n<sub>B</sub></i>=2 ⇒ <i>P<sub>B</sub></i>=(5,2)，加密 <i>P<sub>m</sub></i>=(7,9)，选 <i>k</i>=2）：</b><br>
+              • 加密：<i>C</i><sub>1</sub>=2<i>G</i>=<b>(5,2)</b>；<i>kP<sub>B</sub></i>=4<i>G</i>=倍点(5,2)=<b>(10,2)</b>；<i>C</i><sub>2</sub>=(7,9)+(10,2)（λ=(2−9)·3<sup>−1</sup>=4×4≡5）⇒ <b><i>C</i><sub>2</sub>=(8,8)</b>。<br>
+              • 解密：−<i>n<sub>B</sub>C</i><sub>1</sub>=−(10,2)=<b>(10,9)</b>；(8,8)+(10,9)（λ=1·2<sup>−1</sup>=6）⇒ <b><i>P<sub>m</sub></i>=(7,9)</b> ✓。
+            </div>
+          </div>
+        </div>''',
         color
     )
 
@@ -89,12 +85,13 @@ def build_module_04() -> str:
                   <span><b>7<i>G</i></b> = 6<i>G</i> + <i>G</i></span>
                   <span><b>8<i>G</i></b> = 倍点(4<i>G</i>)</span>
                 </span>
+                <div style="margin-top:2.5pt; font-size:7.3pt; color:#475569;"><b>通用 <i>kG</i>（二进制倍加）：</b>偶数 = 倍点((<i>k</i>/2)<i>G</i>)，奇数 = <i>G</i> + (<i>k</i>−1)<i>G</i>（如 9<i>G</i>=8<i>G</i>+<i>G</i>，10<i>G</i>=倍点(5<i>G</i>)）。</div>
               </li>
             </ol>''',
             C, sec_id="m4-1"
         ),
-        calc_tip(f"先输入曲线右端 <code>X³+aX+b</code>（如 <code>X³+X+6</code>），算出新点 (<i>x, y</i>) 后按 {k_calc} {qref('c5-calc')} 输 <i>x</i>，结果再 <code>÷R <i>p</i></code> {qref('c1')} 对照 <i>y</i>² mod <i>p</i> {qref('t4')} 验 <i>x</i> 与 |<i>y</i>|，再单核 <i>y</i><sub>3</sub> 符号。"),
-        pitfall_box(f"① <b>纵坐标易错：</b><i>y</i><sub>3</sub> ≡ λ(<i>x</i><sub>1</sub> − <i>x</i><sub>3</sub>) − <i>y</i><sub>1</sub> (mod <i>p</i>)，勿把 (<i>x</i><sub>1</sub> − <i>x</i><sub>3</sub>) 写成 (<i>x</i><sub>3</sub> − <i>x</i><sub>1</sub>)，也勿漏掉翻折取反。<br>② <b>负分母处理：</b>如 <i>x</i><sub>2</sub> − <i>x</i><sub>1</sub> = −3 (mod 11)，先加 <i>p</i> 化正 {qref('c2')}（−3+11=8）再求 8<sup>−1</sup> {qref('ecc-inv')}，或分子分母同乘 −1 变正分母再求逆。<br>③ <b>算 3<i>G</i> 必须用异点加法：</b>3<i>G</i> = <i>G</i> + 2<i>G</i> 横坐标不同，不可套倍点公式。"),
+        calc_tip(f"先输入曲线右端 <code>X³+aX+b</code>（如 <code>X³+X+6</code>），算出新点 (<i>x, y</i>) 后按 {k_calc} {qref('c5-calc')} 输 <i>x</i>，结果再 <code class=\"nw\">÷R <i>p</i></code> {qref('c1')} 对照 <i>y</i>² mod <i>p</i> {qref('t4')} 验 <i>x</i> 与 |<i>y</i>|，再单核 <i>y</i><sub>3</sub> 符号。"),
+        pitfall_box(f"① <b>纵坐标易错：</b><i>y</i><sub>3</sub> ≡ λ(<i>x</i><sub>1</sub> − <i>x</i><sub>3</sub>) − <i>y</i><sub>1</sub> (mod <i>p</i>)，勿把 (<i>x</i><sub>1</sub> − <i>x</i><sub>3</sub>) 写成 (<i>x</i><sub>3</sub> − <i>x</i><sub>1</sub>)，也勿漏掉翻折取反。<br>② <b>负分母处理：</b>如 <i>x</i><sub>2</sub> − <i>x</i><sub>1</sub> = −3 (mod 11)，先加 <i>p</i> 化正 {qref('c2')}（−3+11=8）再求 8<sup>−1</sup> {qref('ecc-inv', after='，')}或分子分母同乘 −1 变正分母再求逆。<br>③ <b>算 3<i>G</i> 必须用异点加法：</b>3<i>G</i> = <i>G</i> + 2<i>G</i> 横坐标不同，不可套倍点公式。"),
         orig_problem(
             "10.14", "计算椭圆曲线上的 2G 与 3G（教材 P215）", "p-10-14",
             "在椭圆曲线 <i>E</i><sub>11</sub>(1, 6) 上，给定点 <i>G</i> = (2, 7)，计算 2<i>G</i> 和 3<i>G</i>。（曲线方程为 <i>y</i><sup>2</sup> ≡ <i>x</i><sup>3</sup> + <i>x</i> + 6 (mod 11)）",
@@ -104,14 +101,14 @@ def build_module_04() -> str:
             • <b>③ 斜率 λ：</b>分子 3<i>x</i><sub>1</sub><sup>2</sup>+<i>a</i> = 13 ≡ 2，分母 2<i>y</i><sub>1</sub> = 14 ≡ 3 (mod 11)；查 {qref("ecc-inv")} 得 3<sup>−1</sup> ≡ <b>4</b> ⇒ λ ≡ 2×4 = <b>8</b> (mod 11)。<br>
             • <b>④ 坐标：</b><i>x</i><sub>2<i>G</i></sub> ≡ 8<sup>2</sup> − 2×2 = 60 ≡ <b>5</b>；<i>y</i><sub>2<i>G</i></sub> ≡ 8(2 − 5) − 7 = −31 ≡ −31+33 = <b>2</b> (mod 11) {qref("c2")} ⇒ <b>2<i>G</i> = (5, 2)</b>。</p>
             <p>{step_badge("步骤⑥拆分 + ③④·异点公式算 3G", "#0F766E", "#F0FDFA")}按步骤⑥拆为 3<i>G</i> = <i>G</i>(2, 7) + 2<i>G</i>(5, 2)（<i>x</i><sub>1</sub>≠<i>x</i><sub>2</sub>，用异点公式）：<br>
-            • <b>③ 斜率 λ：</b>(<i>y</i><sub>2</sub>−<i>y</i><sub>1</sub>)(<i>x</i><sub>2</sub>−<i>x</i><sub>1</sub>)<sup>−1</sup> = (2−7)(5−2)<sup>−1</sup> = (−5)×3<sup>−1</sup>；复用上步 3<sup>−1</sup>≡<b>4</b> 得 (−5)×4 = −20 ≡ −20+22 = <b>2</b> (mod 11) {qref("c2")}。<br>
+            • <b>③ 斜率 λ：</b>(<i>y</i><sub>2</sub>−<i>y</i><sub>1</sub>)(<i>x</i><sub>2</sub>−<i>x</i><sub>1</sub>)<sup>−1</sup> = (2−7)(5−2)<sup>−1</sup> = (−5)×3<sup>−1</sup>；复用上步 3<sup>−1</sup>≡<b>4</b> 得 (−5)×4 = −20 ≡ −20+22 = <b>2</b> (mod 11) {qref("c2", after="。")}<br>
             • <b>④ 坐标：</b><i>x</i><sub>3<i>G</i></sub> ≡ 2<sup>2</sup> − 2 − 5 = −3 ≡ −3+11 = <b>8</b>；<i>y</i><sub>3<i>G</i></sub> ≡ 2(2 − 8) − 7 = −19 ≡ −19+22 = <b>3</b> (mod 11) ⇒ <b>3<i>G</i> = (8, 3)</b>。</p>
             <p>{step_badge("步骤⑤ 代回曲线验算并复核 y₃", C, L)}2<i>G</i>(5,2)：2<sup>2</sup>≡4，5<sup>3</sup>+5+6=136≡4 ✓（单核 8×(−3)−7=−31≡2 非负元）；3<i>G</i>(8,3)：3<sup>2</sup>≡9，8<sup>3</sup>+8+6=526≡9 ✓（单核 2×(−6)−7=−19≡3 非负元）。</p>''',
             "<b>2<i>G</i> = (5, 2)，&nbsp; 3<i>G</i> = (8, 3)</b>",
             color=C, method_anchor="m4-1", method_page_key="t4-1", method_label="椭圆曲线 6 步流程 ①→⑥",
             params_html="素数 <i>p</i> = 11，系数 <i>a</i> = 1, <i>b</i> = 6，基点 <i>G</i> = (<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>) = (2, 7)"
         ),
-        _build_ecc_inv_bonus(C),
+        _build_ecdh_ecc_bonus(C),
         method_box(
             "拓展题型：列举椭圆曲线 Ep(a, b) 上的全部点",
             f'''
@@ -229,6 +226,7 @@ def build_module_05() -> str:
             </div>''',
             C
         ),
+        svg_dh_mitm(),
         '</section>',
     ]
     return "\n".join(parts)
@@ -282,7 +280,7 @@ def build_module_06() -> str:
                 <div class="sub-h" style="color:#1D4ED8;">【考法 C】私钥解密 {prob_ref("m6-c-ex", "下页算例①", show_page=False)}</div>
                 <ol class="step-list">
                   <li>恢复临时密钥：<b><i>K</i><sub>tmp</sub> = <i>C</i><sub>1</sub><sup><i>X<sub>B</sub></i></sup> mod <i>q</i></b>；</li>
-                  <li>求逆元 <b><i>K</i><sub>tmp</sub><sup>−1</sup> mod <i>q</i></b> {qref("ecc-inv")}；</li>
+                  <li>求逆元 <b><i>K</i><sub>tmp</sub><sup>−1</sup> mod <i>q</i></b>（小素数查 {qref("ecc-inv")}，大模数用 {sec_ref("t2-2", "3列表格法", after="）；")}</li>
                   <li>还原明文：<b><i>M</i> = (<i>C</i><sub>2</sub> · <i>K</i><sub>tmp</sub><sup>−1</sup>) mod <i>q</i></b>。</li>
                 </ol>
               </div>
@@ -327,8 +325,8 @@ def build_module_06() -> str:
               <div>
                 <div class="sub-h" style="color:#B91C1C;">【算例 ②】复用同一随机数 <i>k</i> 破译第二条明文</div>
                 <p style="margin:0;">沿用左例 <i>q</i> = 19：已知第一条明文 <i>M</i><sub>1</sub> = 14 的密文为 (8, 16)；发送方误用<b>同一个 <i>k</i></b> 加密另一明文 <i>M</i><sub>2</sub> 得密文 (8, 3)（因 <i>C</i><sub>1</sub> 相同，<i>K</i><sub>tmp</sub> 相同）。求 <i>M</i><sub>2</sub>：<br>
-                <b>1. 求 <i>C</i><sub>2</sub><sup>−1</sup> mod <i>q</i>：</b>查表 16<sup>−1</sup> ≡ <b>6</b> (mod 19) {qref("ecc-inv")}（16×6=96=5×19+1）；<br>
-                <b>2. 套公式：</b><i>M</i><sub>2</sub> ≡ <i>M</i><sub>1</sub> · <i>C</i><sub>2</sub>′ · <i>C</i><sub>2</sub><sup>−1</sup> = 14 × 3 × 6 = 252 ≡ <b>5</b> (mod 19)；<br>
+                <b>1. 求 <i>C</i><sub>2</sub><sup>−1</sup> mod <i>q</i>：</b>查表 16<sup>−1</sup> ≡ <b>6</b> (mod 19)（16×6=96=5×19+1）{qref("ecc-inv", after="；")}<br>
+                <b>2. 套公式：</b><i>M</i><sub>2</sub> ≡ <i>M</i><sub>1</sub> · <i>C</i><sub>2</sub>′ · <i>C</i><sub>2</sub><sup>−1</sup> = 14 × 3 × 6 = 252 ≡ <b>5</b> {nw("(mod 19)；")}<br>
                 <b>3. 验算：</b>5 × <i>K</i><sub>tmp</sub> = 5 × 12 = 60 ≡ <b>3</b> = <i>C</i><sub>2</sub>′ (mod 19) ✓。</p>
               </div>
             </div>''',

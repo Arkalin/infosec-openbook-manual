@@ -155,6 +155,22 @@ def verify_all():
     assert G2 == (5, 2) and lam2 == 8 and on_curve(G2)
     assert G3 == (8, 3) and lam3 == 2 and on_curve(G3)
     assert G4 == (10, 2) and on_curve(G4)
+    # P18 ECDH & ECC encryption/decryption worked examples on E_11(1, 6)
+    K_ecdh, lam_ecdh = ec_add(G3, G3)  # 2 * PB = 2 * 3G = 6G
+    assert K_ecdh == (7, 9) and lam_ecdh == 1 and on_curve(K_ecdh)
+    G6_check, _ = ec_add(G2, G4)       # 3 * PA = 2G + 4G = 6G
+    assert G6_check == K_ecdh
+    Pm_ecc = (7, 9)
+    C2_ecc, lam_c2 = ec_add(Pm_ecc, G4)  # Pm + k*PB = (7,9) + (10,2)
+    assert C2_ecc == (8, 8) and lam_c2 == 5 and on_curve(C2_ecc)
+    neg_kPB = (G4[0], (-G4[1]) % p)      # -(10,2) = (10,9)
+    assert neg_kPB == (10, 9)
+    Pm_rec, lam_rec = ec_add(C2_ecc, neg_kPB)
+    assert Pm_rec == Pm_ecc and lam_rec == 6
+    # P2 small-prime modular inverse table (mod 5..23)
+    for sp in [5, 7, 11, 13, 17, 19, 23]:
+        for a in range(1, sp):
+            assert (a * pow(a, -1, sp)) % sp == 1
 
     # Extra handbook examples: phi(12)=4, primitive root 2 mod 13, 4x ≡ 2 (mod 6)
     assert sum(1 for k in range(1, 13) if math.gcd(k, 12) == 1) == 4

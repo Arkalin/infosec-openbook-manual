@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 from verify_math import verify_all
-from svg_diagrams import MODULES, make_thumb_tab_data_uri
+from svg_diagrams import MODULES
 from content_part1 import build_module_00, build_module_01
 from content_part2 import build_module_02, build_module_03
 from content_part3 import build_module_04, build_module_05, build_module_06
@@ -68,13 +68,14 @@ def build_css() -> str:
   @right-top {{
     content: "{tab_label}";
     writing-mode: vertical-rl;
+    text-combine-upright: digits 2;
     font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
     font-size: 8.4pt;
     font-weight: 800;
-    letter-spacing: 1pt;
+    letter-spacing: 0.8pt;
     color: #FFFFFF;
     background-color: {m["color"]};
-    padding: 4pt 3pt;
+    padding: 4pt 4.5pt 4pt 2.5pt;
     margin-top: {top_off}mm;
     margin-bottom: {bot_off}mm;
     margin-left: 3.5mm;
@@ -117,6 +118,10 @@ def build_css() -> str:
   margin-top: 10mm;
   @top-left {{ content: none; border: none; }}
   @top-right {{ content: none; border: none; }}
+  @right-top {{
+    margin-top: 10.5mm;
+    margin-bottom: 232mm;
+  }}
 }}
 
 * {{
@@ -152,8 +157,8 @@ code {{
 i {{
   font-family: "STIX Two Text", "Georgia", "Times New Roman", serif;
   font-style: italic;
-  font-size: 9.3pt;
-  padding-right: 0.5pt;
+  font-size: 1.06em;
+  padding-right: 0.4pt;
 }}
 
 sub, sup {{
@@ -162,8 +167,23 @@ sub, sup {{
   position: relative;
   vertical-align: baseline;
 }}
+sub i, sup i {{
+  font-size: 1em;
+  padding-right: 0.25pt;
+}}
 sup {{ top: -0.4em; }}
 sub {{ bottom: -0.22em; }}
+
+.math-sym {{
+  font-family: "STIX Two Math", "STIX Two Text", "Georgia", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.04em;
+}}
+
+.nw {{
+  white-space: nowrap;
+}}
 
 .page-break {{
   page-break-before: always;
@@ -423,11 +443,21 @@ sub {{ bottom: -0.22em; }}
   gap: 7pt;
   align-items: stretch;
 }}
-.prime-box {{
+.prime-grid {{
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2.2pt 2.5pt;
   font-family: "Menlo", monospace;
-  font-size: 7.6pt;
-  line-height: 1.55;
+  font-size: 7.2pt;
+  font-weight: 700;
   color: #1E293B;
+  text-align: center;
+}}
+.prime-grid span {{
+  background: #F8FAFC;
+  border: 0.5pt solid #E2E8F0;
+  border-radius: 2.5pt;
+  padding: 1pt 0;
 }}
 .sq-grid {{
   display: flex;
@@ -773,7 +803,7 @@ kbd {{
   display: block;
   width: 100%;
   height: auto;
-  margin: 4pt auto 6pt auto;
+  margin: 4pt 0 5.5pt 0;
   break-inside: avoid;
 }}
 .prereq-hero {{
@@ -971,18 +1001,36 @@ kbd {{
   border: 0.7pt solid #475569;
   background: #FFFFFF;
 }}
+.pf-mat td.pf-kw {{
+  background: #CCFBF1;
+  color: #0F766E;
+}}
 .pf-inline td {{
   width: 22pt;
   height: 14.5pt;
 }}
 .pf-mat th.pf-coord {{
-  width: 17pt;
+  width: 18pt;
   height: 13pt;
   font-size: 6.8pt;
   font-weight: 700;
   color: #64748B;
   background: #F1F5F9;
   border: 0.6pt solid #CBD5E1;
+  white-space: nowrap;
+}}
+.pf-mat th.pf-corner {{
+  width: 25pt;
+  padding: 0 2pt;
+}}
+.pf-prob-row {{
+  display: flex;
+  gap: 10pt;
+  align-items: center;
+}}
+.pf-prob-text {{
+  flex: 1;
+  line-height: 1.48;
 }}
 .worked-strip {{
   margin: 3.5pt 0 1pt 0;
@@ -1186,7 +1234,7 @@ def render_html(page_map: dict, include_markers: bool) -> str:
 ANCHOR_PATTERNS = {
     "sec-tools": r"常用数据表与符号对照",
     "sec-calc": r"Casio fx-991CN X 中文版 · 考场全流程实操指南",
-    "ref-ecc-inv": r"小素数乘法逆元互配表",
+    "sec-crt": r"中国剩余定理（CRT）",
     "sec-euler-ext": r"拓展计算：欧拉定理降幂",
     "sec-modexp": r"反复平方法（快速模幂）三步流程",
     "sec-affine-ext": r"拓展：仿射/凯撒直接加解密",

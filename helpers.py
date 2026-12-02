@@ -17,20 +17,32 @@ QUICK_REFS = {
     "c5-iter": ("ref-c5",      "sec-calc",    "calc", "操作⑤ 累乘取模"),
     "c6":      ("ref-c6",      "sec-calc",    "calc", "操作⑥ MENU4矩阵"),
     "c7":      ("ref-c7",      "sec-calc",    "calc", "操作⑦ MENU7表格"),
-    "ecc-inv": ("ref-ecc-inv", "ref-ecc-inv", "tbl",  "小素数逆元表"),
+    "ecc-inv": ("ref-t6",      "sec-tools",   "tbl",  "表6 小素数逆元"),
 }
 
 
-def qref(key: str, label: str = None) -> str:
+def nw(html: str) -> str:
+    """Wrap short inline code or badge+punctuation to prevent awkward orphan line breaks."""
+    return f'<span class="nw">{html}</span>'
+
+
+def math_sym(sym: str) -> str:
+    """Render mathematical relation symbols cleanly with STIX Two Math (prevents PingFang glyph glitches like ∉)."""
+    return f'<span class="math-sym">{sym}</span>'
+
+
+def qref(key: str, label: str = None, after: str = "") -> str:
     """Render a compact clickable inline badge pointing from main text to a quick-ref item."""
     anchor, page_key, kind, default_label = QUICK_REFS[key]
     text = label or default_label
-    return f'<a class="qref qref-{kind}" href="#{anchor}">↗ P{{{{P:{page_key}}}}}·{text}</a>'
+    link = f'<a class="qref qref-{kind}" href="#{anchor}">↗ P{{{{P:{page_key}}}}}·{text}</a>'
+    return f'<span class="nw">{link}{after}</span>' if after else link
 
 
-def sec_ref(sec_id: str, label: str) -> str:
+def sec_ref(sec_id: str, label: str, after: str = "") -> str:
     """Render a compact clickable inline badge pointing to another main-text section."""
-    return f'<a class="qref qref-sec" href="#{sec_id}">↗ P{{{{P:{sec_id}}}}}·{label}</a>'
+    link = f'<a class="qref qref-sec" href="#{sec_id}">↗ P{{{{P:{sec_id}}}}}·{label}</a>'
+    return f'<span class="nw">{link}{after}</span>' if after else link
 
 
 def prob_ref(prob_id: str, label: str, show_page: bool = True) -> str:

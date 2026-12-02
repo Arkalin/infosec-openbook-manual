@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>密码学开卷考场零基础速查宝典（六大题型精编版）</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm 10.5mm 12.5mm 10.5mm;
+    @bottom-center {
+      content: "《密码编码学与网络安全（第八版）》六大题型开卷速查宝典  —  第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 8pt;
+      color: #475569;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "SimHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9pt;
+    line-height: 1.46;
+    color: #0f172a;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @media screen {
+    body { background: #e2e8f0; padding: 18px 0; }
+    .page-container {
+      width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 11mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+  }
+  @media print {
+    body { background: #ffffff; }
+    .page-container { width: 100%; padding: 0; margin: 0; }
+    .no-print { display: none !important; }
+  }
+
+  .print-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: #0f172a; color: #fff;
+    padding: 8px 16px; margin-bottom: 14px;
+    border-radius: 6px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  .print-bar button {
+    background: #f8fafc; color: #0f172a; border: none; border-radius: 4px;
+    padding: 6px 14px; font-weight: bold; cursor: pointer; font-size: 13px;
+  }
+
+  .banner {
+    border: 2.2px solid #0f172a;
+    border-radius: 6px;
+    padding: 9px 13px;
+    background: #f8fafc;
+    margin-bottom: 8px;
+  }
+  .banner h1 {
+    margin: 0 0 3px 0;
+    font-size: 15.5pt;
+    letter-spacing: 0.4px;
+    color: #0f172a;
+  }
+  .banner .subtitle {
+    margin: 0;
+    font-size: 8.8pt;
+    color: #334155;
+  }
+
+  .part-header {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 4.5px 10px;
+    font-size: 11pt;
+    font-weight: 700;
+    border-radius: 4px;
+    margin: 8px 0 7px 0;
+    letter-spacing: 0.4px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .card {
+    border: 1.3px solid #334155;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    padding: 7px 9px;
+    background: #ffffff;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.4px solid #0f172a;
+    padding-bottom: 3.5px;
+    margin-bottom: 5px;
+  }
+  .card-title {
+    font-size: 10.1pt;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .two-col .card-title {
+    font-size: 9.3pt;
+  }
+  .badge {
+    display: inline-block;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 8.2pt;
+    font-weight: 700;
+    margin-right: 5px;
+    white-space: nowrap;
+  }
+  .tag-ref {
+    font-size: 7.9pt;
+    color: #475569;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 6px;
+  }
+
+  .formula-box {
+    background: #f1f5f9;
+    border: 1.4px solid #0f172a;
+    border-radius: 4px;
+    padding: 4.5px 8px;
+    margin: 4px 0;
+    font-size: 8.9pt;
+  }
+  .template-box {
+    background: #f8fafc;
+    border: 1px solid #64748b;
+    border-left: 4px solid #0f172a;
+    padding: 5px 8px;
+    margin: 4px 0;
+    font-size: 8.6pt;
+  }
+  .warn-box {
+    background: #ffffff;
+    border: 1.2px dashed #0f172a;
+    border-left: 4px solid #0f172a;
+    padding: 4px 8px;
+    margin: 4px 0 2px 0;
+    font-size: 8.5pt;
+  }
+  .example-box {
+    background: #fcfcfd;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 5px 8px;
+    margin: 4px 0;
+    font-size: 8.5pt;
+  }
+
+  .lbl { font-weight: 700; color: #0f172a; }
+  .steps { margin: 3px 0 3px 16px; padding: 0; }
+  .steps li { margin-bottom: 2px; }
+
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; }
+  .math { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 9.6pt; font-weight: 500; }
+
+  .mat {
+    display: inline-table;
+    vertical-align: middle;
+    border-left: 1.4px solid #0f172a;
+    border-right: 1.4px solid #0f172a;
+    border-radius: 3px;
+    padding: 0 3px;
+    margin: 0 2px;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 8.8pt;
+    line-height: 1.15;
+  }
+  .mat td { padding: 0 4px; text-align: center; border: none !important; }
+
+  table.std-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3.5px 0;
+    font-size: 8.2pt;
+  }
+  table.std-table th, table.std-table td {
+    border: 1px solid #475569;
+    padding: 3px 5px;
+    vertical-align: middle;
+  }
+  table.std-table th {
+    background: #e2e8f0;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: left;
+  }
+  table.center-table th, table.center-table td { text-align: center; }
+  table.compact-table th, table.compact-table td { padding: 2.3px 3px; font-size: 8pt; }
+  .row-lbl { background: #cbd5e1 !important; white-space: nowrap; width: 54px; }
+  .hi-cell { background: #cbd5e1 !important; font-weight: 700; text-decoration: underline; }
+
+  .two-col { display: flex; gap: 8px; align-items: flex-start; }
+  .two-col > div { flex: 1; min-width: 0; }
+
+  .des-flex { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+  .des-box {
+    flex: 1 1 48%;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    padding: 3px 5px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .sbox-wrap {
+    width: 100%;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin-bottom: 3px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .des-title {
+    font-weight: 700;
+    font-size: 8.2pt;
+    background: #e2e8f0;
+    padding: 1.5px 6px;
+    margin: -3px -5px 3px -5px;
+    border-bottom: 1px solid #334155;
+  }
+  .sbox-wrap .des-title { font-size: 7.9pt; padding: 1px 5px; margin: -2px -4px 2px -4px; }
+  table.des-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.9pt;
+    text-align: center;
+  }
+  table.des-grid td, table.des-grid th { border: 1px solid #94a3b8; padding: 1.3px 2px; }
+  table.des-grid th { background: #f1f5f9; font-weight: 700; }
+  table.sbox-grid td, table.sbox-grid th { padding: 0.7px 1px; font-size: 7.6pt; line-height: 1.24; }
+
+  table.pf-mat {
+    border-collapse: collapse;
+    font-family: Consolas, monospace;
+    font-size: 8.4pt;
+    text-align: center;
+    margin: 2px 0;
+  }
+  table.pf-mat td { border: 1px solid #334155; width: 28px; height: 19px; font-weight: 700; }
+
+  .small-note { font-size: 7.9pt; color: #334155; }
+  .ans-hl {
+    display: inline-block;
+    border: 1.2px solid #0f172a;
+    padding: 0 5px;
+    font-weight: 700;
+    background: #f1f5f9;
+  }
+</style>
+</head>
+<body>
+<div class="page-container">
+  <div class="print-bar no-print">
+    <span>📄 六大考题重构精编版（A4 双面打印共 6 张纸）— 点击右侧按钮即可打印/导出 PDF</span>
+    <button onclick="window.print()">🖨️ 打印 / 另存为 PDF</button>
+  </div>
+
+  <!-- ===================== PAGE 1: 6-TOPIC BATTLE MAP ===================== -->
+  <div class="banner">
+    <h1>密码学开卷考场零基础速查宝典（六大题型精编版）</h1>
+    <p class="subtitle">
+      <strong>专为“6 道大题（每题 10~20 分）”精准重构：</strong>前 9 页完全吃透 <strong>古典密码学、模逆/模运算、RSA、Diffie-Hellman、ElGamal与公钥密码学、椭圆曲线 ECC</strong> 六大主考阵地；第 10–12 页附带 <strong>DES/AES 模拟与查表备用区</strong>。零基础只需按目录翻页、照着填空式步骤套用即可！
+    </p>
+  </div>
+
+  <div class="part-header" style="margin-top:4px;">🎯 考场 3 秒作战地图：6 大题型精准翻页索引</div>
+  <table class="std-table compact-table">
+    <thead>
+      <tr>
+        <th style="width:15%;">考场大题板块</th>
+        <th style="width:7%;text-align:center;">页码</th>
+        <th style="width:33%;">试卷出现什么关键词 / 符号？</th>
+        <th style="width:27%;">包含的具体题型</th>
+        <th style="width:18%;">零基础秒杀提示</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>★ 万能工具箱</strong></td>
+        <td style="text-align:center;"><strong>P2</strong></td>
+        <td>字母转数字、模逆元、计算器取模、大数次方、分解质因数</td>
+        <td>字母表 / 模26与小素数逆元 / 计算器口诀 / 反复平方法 / 2~200素数表</td>
+        <td><strong>做每道题都要翻 P2！</strong></td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>一、古典密码学</strong></td>
+        <td style="text-align:center;"><strong>P3</strong></td>
+        <td><strong>仿射 Caesar</strong>、<span class="math">C=(ap+b) mod 26</span>、密文字母频率最多/次之</td>
+        <td>① 仿射合法密钥证明(3.1) &nbsp;② 频率分析破译(3.3) &nbsp;③ 凯撒密码</td>
+        <td>直接抄证明 / <span class="mono">e=4,t=19</span></td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><strong>P3</strong></td>
+        <td><strong>Vigenère / 维吉尼亚</strong> + 关键词加密/解密</td>
+        <td>④ Vigenère 多表循环加解密(3.19)</td>
+        <td>查P2字母表上下相加</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><strong>P4</strong></td>
+        <td><strong>Playfair</strong> + 关键词构方阵 / 指定方阵加密一段英文</td>
+        <td>⑤ 构 5×5 方阵(3.10) &nbsp;⑥ 双字母加解密(3.11a)</td>
+        <td>看图解3规则，跨组不插X</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><strong>P4</strong></td>
+        <td><strong>2×2 矩阵</strong> + 求模 26 逆矩阵（或 Hill 密码）</td>
+        <td>⑦ 矩阵模 26 求逆(3.18a)</td>
+        <td>查P2逆元+伴随矩阵</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>二、模逆与模运算</strong><br><span class="small-note">(数论核心计算)</span></td>
+        <td style="text-align:center;"><strong>P5</strong></td>
+        <td><strong>乘法逆元</strong>、<span class="math">a<sup>−1</sup> mod n</span>、扩展欧几里得、<span class="math">gcd(a,b)</span>、<span class="math">ax≡b</span></td>
+        <td>① 欧几里得(2.12a) &nbsp;② <strong>扩展欧几里得求逆元(2.16a)</strong> &nbsp;③ 同余方程(2.3)</td>
+        <td><strong>用P5列表法，绝不抄错</strong></td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><strong>P6</strong></td>
+        <td>费马定理、<span class="math">φ(n)</span>、模性质证明、集合是否构成群 <span class="math">ℤ<sub>n</sub></span></td>
+        <td>④ 费马/欧拉降幂(2.20) &nbsp;⑤ <span class="math">φ(n)</span>(2.27c) &nbsp;⑥ 证明(2.9) &nbsp;⑦ 群判定(5.2)</td>
+        <td>⑥⑦直接照抄模板</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>三、RSA 算法</strong></td>
+        <td style="text-align:center;"><strong>P7</strong></td>
+        <td><strong>RSA</strong> + 给出 <span class="math">p, q, e, M</span> 求公私钥、加密、解密</td>
+        <td>① RSA 完整密钥生成与加解密(9.2a,c)</td>
+        <td><span class="math">d</span> 模 <span class="math">φ(n)</span>，加解密模 <span class="math">n</span></td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><strong>P7</strong></td>
+        <td><strong>RSA</strong> + 已知密文 <span class="math">C</span> 和公钥 <span class="math">(e, n)</span> 求明文 <span class="math">M</span></td>
+        <td>② 拆 <span class="math">n=pq</span> 破解小 RSA(9.3)</td>
+        <td>查P2素数表拆 <span class="math">n</span></td>
+      </tr>
+      <tr>
+        <td><strong>四、Diffie–Hellman</strong></td>
+        <td style="text-align:center;"><strong>P8</strong></td>
+        <td><strong>DH / 密钥交换</strong>、素数 <span class="math">q</span>、原根 <span class="math">α</span>、私钥 <span class="math">X<sub>A</sub>, X<sub>B</sub></span></td>
+        <td>求双方公钥 <span class="math">Y<sub>A</sub>, Y<sub>B</sub></span> 与共享密钥 <span class="math">K</span>(10.1)</td>
+        <td>挑小的私钥算更快</td>
+      </tr>
+      <tr>
+        <td><strong>五、ElGamal 与<br>公钥密码学</strong></td>
+        <td style="text-align:center;"><strong>P8</strong></td>
+        <td><strong>ElGamal</strong>、临时密钥、密文对 <span class="math">(C<sub>1</sub>,C<sub>2</sub>)</span>；公钥体制对比简答</td>
+        <td>① ElGamal 加解密与反推 <span class="math">k</span>(10.6) &nbsp;② 四大公钥体制对比与概念简答</td>
+        <td><span class="math">C<sub>1</sub>=α<sup>k</sup>, C<sub>2</sub>=M·K<sub>tmp</sub></span></td>
+      </tr>
+      <tr>
+        <td><strong>六、椭圆曲线计算</strong></td>
+        <td style="text-align:center;"><strong>P9</strong></td>
+        <td><strong>椭圆曲线 <span class="math">E<sub>p</sub>(a,b)</span></strong>、<span class="math">y<sup>2</sup>≡x<sup>3</sup>+ax+b</span>、求 <span class="math">2G, 3G</span></td>
+        <td>非奇异检验 + 倍点 <span class="math">2G</span> + 加点 <span class="math">P+Q</span>(10.14)</td>
+        <td><strong>除法=乘P2分母逆元</strong></td>
+      </tr>
+      <tr>
+        <td><strong>备用区：DES/AES</strong></td>
+        <td style="text-align:center;"><strong>P10-12</strong></td>
+        <td>DES 逆过程证明(4.7)、DES vs AES 对比(6.6)、一轮 DES(4.11)</td>
+        <td>若考场出现“算法模拟”或 DES/AES 题，直接翻此处</td>
+        <td>含全部 S 盒与置换表</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box" style="margin-top:6px;">
+    <strong>💡 零基础考场急救 6 条铁律（动笔前必看，保底多拿 20 分！）：</strong><br>
+    1. <strong>负数绝对不能直接当答案：</strong>所有取模结果必须落在 <span class="math">0 ~ n−1</span>！算出 <span class="math">−7 mod 60</span>，立刻加 60 变成 <strong>53</strong>；算出 <span class="math">−31 mod 11</span>，加 <span class="math">11×3</span> 变成 <strong>2</strong>！<br>
+    2. <strong>模运算里没有小数除法：</strong>遇到除以某数（椭圆曲线斜率、解同余方程），一律查 P2 工具表换成<strong>乘以分母的模逆元</strong>！<br>
+    3. <strong>RSA 最致命的坑：</strong>算私钥 <span class="math">d</span> 必须模 <strong><span class="math">φ(n)=(p−1)(q−1)</span></strong>；而加密 <span class="math">M<sup>e</sup></span> 和解密 <span class="math">C<sup>d</sup></span> 必须模 <strong><span class="math">n=pq</span></strong>！<br>
+    4. <strong>写全过程就有步骤分：</strong>哪怕算错最后一步，只要按本手册把公式、代入式写出来，老师都会给 70%~80% 的步骤分！<br>
+    5. <strong>Playfair 插 X 口诀：</strong>构方阵去重<strong>不插 X</strong>；分组时只有<strong>同一组内两字母相同</strong>才插 X，跨组相邻相同不插 X！<br>
+    6. <strong>30 秒验算保满分：</strong>逆元验 <span class="math">a·x mod n = 1</span>；RSA 解密应还原原明文 <span class="math">M</span>；椭圆曲线算出的点代回 <span class="math">y<sup>2</sup> ≡ x<sup>3</sup>+ax+b</span> 左右必相等！
+  </div>
+
+  <!-- ===================== PAGE 2: UNIVERSAL TOOLKIT ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">🧰 第 0 部分：考场万能工具箱（全卷查表 + 计算器秘籍）</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">工具 1</span>英文字母 ↔ 数字编号速查表（A=0, B=1, …, Z=25）</div>
+      <div class="tag-ref">古典密码（仿射 / Vigenère / 矩阵）必查</div>
+    </div>
+    <table class="std-table center-table compact-table">
+    <tbody>
+      <tr><th class="row-lbl">字母</th><th class="hi-cell">A</th><th class="">B</th><th class="">C</th><th class="">D</th><th class="hi-cell">E</th><th class="">F</th><th class="">G</th><th class="">H</th><th class="hi-cell">I</th><th class="">J</th><th class="">K</th><th class="">L</th><th class="">M</th></tr><tr><th class="row-lbl">编号</th><td class="hi-cell">0</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="hi-cell">4</td><td class="">5</td><td class="">6</td><td class="">7</td><td class="hi-cell">8</td><td class="">9</td><td class="">10</td><td class="">11</td><td class="">12</td></tr>
+      <tr><th class="row-lbl">字母</th><th class="hi-cell">N</th><th class="hi-cell">O</th><th class="">P</th><th class="">Q</th><th class="">R</th><th class="">S</th><th class="hi-cell">T</th><th class="">U</th><th class="">V</th><th class="">W</th><th class="">X</th><th class="">Y</th><th class="">Z</th></tr><tr><th class="row-lbl">编号</th><td class="hi-cell">13</td><td class="hi-cell">14</td><td class="">15</td><td class="">16</td><td class="">17</td><td class="">18</td><td class="hi-cell">19</td><td class="">20</td><td class="">21</td><td class="">22</td><td class="">23</td><td class="">24</td><td class="">25</td></tr>
+    </tbody>
+  </table>
+    <div class="small-note" style="margin-top:2px;">
+      ★ <strong>灰底加下划线</strong>为英文高频字母：第1高 <strong>E(4)</strong>，第2高 <strong>T(19)</strong>，常见 A(0)、O(14)、I(8)、N(13)。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">工具 2</span>模 26 乘法逆元速查表（仿射密码 &amp; 2×2 矩阵求逆专用，共 12 个）</div>
+    </div>
+    <table class="std-table center-table compact-table">
+      <thead><tr><th style="width:45px;"><span class="math">a</span></th><th>1</th><th>3</th><th>5</th><th>7</th><th>9</th><th>11</th><th>15</th><th>17</th><th>19</th><th>21</th><th>23</th><th>25</th></tr></thead>
+      <tbody><tr><th><span class="math">a<sup>−1</sup></span></th><td><strong>1</strong></td><td><strong>9</strong></td><td><strong>21</strong></td><td><strong>15</strong></td><td><strong>3</strong></td><td><strong>19</strong></td><td><strong>7</strong></td><td><strong>23</strong></td><td><strong>11</strong></td><td><strong>5</strong></td><td><strong>17</strong></td><td><strong>25</strong></td></tr></tbody>
+    </table>
+    <div class="small-note">所有<strong>偶数</strong>和 <strong>13</strong> 在模 26 下<strong>没有逆元</strong>！遇到这些数直接判定“不合法 / 不可逆”。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">工具 3</span>常用素数模逆元速查表（椭圆曲线 ECC / 同余方程 / ElGamal 专用）</div>
+      <div class="tag-ref">免去现场手算逆元，直接查！</div>
+    </div>
+    <table class="std-table compact-table">
+      <tbody>
+        <tr><th class="row-lbl">mod 3 / 5</th><td><strong>mod 3:</strong> 1↔<b>1</b> | 2↔<b>2</b> &nbsp;&nbsp;&nbsp; <strong>mod 5:</strong> 1↔<b>1</b> &nbsp;|&nbsp; 2↔<b>3</b> &nbsp;|&nbsp; 3↔<b>2</b> &nbsp;|&nbsp; 4↔<b>4</b></td></tr>
+        <tr><th class="row-lbl">mod 7</th><td>1↔<b>1</b> &nbsp;|&nbsp; 2↔<b>4</b> &nbsp;|&nbsp; 3↔<b>5</b> &nbsp;|&nbsp; 4↔<b>2</b> &nbsp;|&nbsp; 5↔<b>3</b> &nbsp;|&nbsp; 6↔<b>6</b></td></tr>
+        <tr><th class="row-lbl">mod 11</th><td>1↔<b>1</b> &nbsp;|&nbsp; 2↔<b>6</b> &nbsp;|&nbsp; 3↔<b>4</b> &nbsp;|&nbsp; 4↔<b>3</b> &nbsp;|&nbsp; 5↔<b>9</b> &nbsp;|&nbsp; 6↔<b>2</b> &nbsp;|&nbsp; 7↔<b>8</b> &nbsp;|&nbsp; 8↔<b>7</b> &nbsp;|&nbsp; 9↔<b>5</b> &nbsp;|&nbsp; 10↔<b>10</b></td></tr>
+        <tr><th class="row-lbl">mod 13</th><td>1↔<b>1</b> &nbsp;|&nbsp; 2↔<b>7</b> &nbsp;|&nbsp; 3↔<b>9</b> &nbsp;|&nbsp; 4↔<b>10</b> &nbsp;|&nbsp; 5↔<b>8</b> &nbsp;|&nbsp; 6↔<b>11</b> &nbsp;|&nbsp; 7↔<b>2</b> &nbsp;|&nbsp; 8↔<b>5</b> &nbsp;|&nbsp; 9↔<b>3</b> &nbsp;|&nbsp; 10↔<b>4</b> &nbsp;|&nbsp; 11↔<b>6</b> &nbsp;|&nbsp; 12↔<b>12</b></td></tr>
+        <tr><th class="row-lbl">mod 17</th><td style="font-size:7.6pt;">1↔<b>1</b> &nbsp;|&nbsp; 2↔<b>9</b> &nbsp;|&nbsp; 3↔<b>6</b> &nbsp;|&nbsp; 4↔<b>13</b> &nbsp;|&nbsp; 5↔<b>7</b> &nbsp;|&nbsp; 6↔<b>3</b> &nbsp;|&nbsp; 7↔<b>5</b> &nbsp;|&nbsp; 8↔<b>15</b> &nbsp;|&nbsp; 9↔<b>2</b> &nbsp;|&nbsp; 10↔<b>12</b> &nbsp;|&nbsp; 11↔<b>14</b> &nbsp;|&nbsp; 12↔<b>10</b> &nbsp;|&nbsp; 13↔<b>4</b> &nbsp;|&nbsp; 14↔<b>11</b> &nbsp;|&nbsp; 15↔<b>8</b> &nbsp;|&nbsp; 16↔<b>16</b></td></tr>
+        <tr><th class="row-lbl">mod 19</th><td style="font-size:7.5pt;">1↔<b>1</b> &nbsp;|&nbsp; 2↔<b>10</b> &nbsp;|&nbsp; 3↔<b>13</b> &nbsp;|&nbsp; 4↔<b>5</b> &nbsp;|&nbsp; 5↔<b>4</b> &nbsp;|&nbsp; 6↔<b>16</b> &nbsp;|&nbsp; 7↔<b>11</b> &nbsp;|&nbsp; 8↔<b>12</b> &nbsp;|&nbsp; 9↔<b>17</b> &nbsp;|&nbsp; 10↔<b>2</b> &nbsp;|&nbsp; 11↔<b>7</b> &nbsp;|&nbsp; 12↔<b>8</b> &nbsp;|&nbsp; 13↔<b>3</b> &nbsp;|&nbsp; 14↔<b>15</b> &nbsp;|&nbsp; 15↔<b>14</b> &nbsp;|&nbsp; 16↔<b>6</b> &nbsp;|&nbsp; 17↔<b>9</b> &nbsp;|&nbsp; 18↔<b>18</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">工具 4</span>普通计算器算 <span class="math">mod</span> &amp; 负数转正</div>
+      </div>
+      <div class="formula-box" style="font-size:8.4pt;">
+        <strong>① 正数取余 <span class="math">a mod n</span>（例如 <span class="math">2401 mod 71</span>）：</strong><br>
+        • 计算器按 <span class="mono">2401 ÷ 71 = 33.816…</span>，只记整数 <strong>33</strong>；<br>
+        • 再按 <span class="mono">2401 − 33 × 71 = <strong>58</strong></span>（这就是余数！）。<br>
+        <strong>② 负数取余（例如 <span class="math">−31 mod 11</span>）：</strong><br>
+        • 计算器按 <span class="mono">−31 + 11</span>，一直按到变成正数：<br>
+        &nbsp;&nbsp;<span class="mono">−31 + 11×3 = <strong>2</strong></span>！<br>
+        <strong>③ 查“可逆/互素”：</strong>两数没有大于 1 的公因数就是互素。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">工具 5</span>大数模幂 <span class="math">a<sup>k</sup> mod n</span> 万能算术法</div>
+      </div>
+      <div class="small-note"><strong>RSA / DH / ElGamal 必用！三步绝不溢出：</strong></div>
+      <ol class="steps" style="font-size:8.2pt;">
+        <li><strong>拆指数 <span class="math">k</span></strong>：拆成 <span class="math">1, 2, 4, 8, 16, 32…</span> 相加（例 <span class="math">53=32+16+4+1</span>）。</li>
+        <li><strong>逐次平方并取模</strong>：算 <span class="math">a<sup>1</sup>→a<sup>2</sup>→a<sup>4</sup>→a<sup>8</sup>…</span> 每次平方完立刻 <span class="math">mod n</span>！</li>
+        <li><strong>挑项相乘</strong>：每乘两个数就 <span class="math">mod n</span> 一次，最后即得结果。</li>
+      </ol>
+      <div class="example-box" style="font-size:8pt;padding:3.5px 6px;">
+        <strong>速算 <span class="math">7<sup>12</sup> mod 71</span>：</strong><span class="math">12=8+4</span>；<span class="math">7<sup>2</sup>=49, 7<sup>4</sup>=2401≡58, 7<sup>8</sup>≡58<sup>2</sup>=3364≡27</span> ⇒ <span class="math">27×58=1566≡<strong>4</strong></span>。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">工具 6</span>2 ～ 200 以内全部素数表（共 46 个）</div>
+      <div class="tag-ref">破解 RSA 拆模数 <span class="math">n=p×q</span> / 计算 <span class="math">φ(n)</span> 专用</div>
+    </div>
+    <div class="mono" style="font-size:8.3pt;line-height:1.5;background:#f8fafc;border:1px solid #cbd5e1;padding:3.5px 7px;border-radius:4px;">
+      2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 3: CLASSICAL PART 1 ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">🏛️ 第一大题战区：古典密码学（上）—— 仿射 / 凯撒 / Vigenère</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">古典 1</span>仿射密码（Affine）合法密钥条件及证明 + 加解密</div>
+      <div class="tag-ref">对应原题 3.1 · 若 <span class="math">a=1</span> 即为凯撒密码</div>
+    </div>
+    <div class="formula-box">
+      <strong>加密：</strong><span class="math">C = (ap + b) mod 26</span> &nbsp;|&nbsp; <strong>解密：</strong><span class="math">p = a<sup>−1</sup>(C − b) mod 26</span> &nbsp;|&nbsp; <strong>合法密钥：</strong><span class="math">0≤b≤25</span> 任意（26种）；<span class="math">gcd(a,26)=1</span>（12种，见P2工具2）。
+    </div>
+    <div class="template-box">
+      <strong>📝 若考证明题（原题 3.1），直接照抄下面三段：</strong><br>
+      <strong>(a) <span class="math">b</span> 无限制：</strong>若 <span class="math">ap+b ≡ aq+b (mod 26)</span>，两边减 <span class="math">b</span> 得 <span class="math">ap ≡ aq (mod 26)</span>，碰撞与 <span class="math">b</span> 无关，故 <span class="math">b ∈ {0,1,…,25}</span> 可任取。<br>
+      <strong>(b) 不合法的 <span class="math">a</span>：</strong>因 <span class="math">26=2×13</span>，所有偶数及 13 与 26 不互素，故不合法值为 <span class="math">{0,2,4,6,8,10,12,13,14,16,18,20,22,24}</span>。<br>
+      <strong>(c) 合法充要条件证明（<span class="math">gcd(a,26)=1</span>）：</strong><br>
+      • <em>充分性</em>：若 <span class="math">gcd(a,26)=1</span>，则 <span class="math">a</span> 存在模 26 逆元 <span class="math">a<sup>−1</sup></span>。由 <span class="math">ap≡aq (mod 26)</span> 两边同乘 <span class="math">a<sup>−1</sup></span> 得 <span class="math">p≡q (mod 26)</span>；因 <span class="math">0≤p,q≤25</span>，必有 <span class="math">p=q</span>，映射单射可唯一解密。<br>
+      • <em>必要性</em>：若 <span class="math">d=gcd(a,26)&gt;1</span>，取两个不同明文 <span class="math">p=0, q=26/d</span>（<span class="math">1≤q≤13</span>）。因 <span class="math">d</span> 整除 <span class="math">a</span>，有 <span class="math">aq−ap = (a/d)×26 ≡ 0 (mod 26)</span>，即 <span class="math">E(p)=E(q)</span>，发生碰撞不能唯一解密。证毕。
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">古典 2</span>频率分析破解仿射密码</div>
+        <div class="tag-ref">原题 3.3</div>
+      </div>
+      <ol class="steps">
+        <li><strong>设高频对应：</strong>密文出现最多对应明文 <strong>e(4)</strong>，次多对应 <strong>t(19)</strong>；查 P2【工具1】把题目给的两个密文字母换算成数字 <span class="math">C<sub>1</sub>, C<sub>2</sub></span>。</li>
+        <li><strong>列方程组：</strong><span class="math">4a + b ≡ C<sub>1</sub></span>；<span class="math">19a + b ≡ C<sub>2</sub> (mod 26)</span>。</li>
+        <li><strong>下减上消 <span class="math">b</span>：</strong>得 <span class="math">15a ≡ (C<sub>2</sub> − C<sub>1</sub>) (mod 26)</span>。</li>
+        <li><strong>直接套公式算出 <span class="math">a, b</span>：</strong>查工具2知 <span class="math">15<sup>−1</sup>=7</span>，故<br>
+          <strong><span class="math">a = 7(C<sub>2</sub> − C<sub>1</sub>) mod 26</span></strong>，<strong><span class="math">b = (C<sub>1</sub> − 4a) mod 26</span></strong>。</li>
+        <li>查工具2找 <span class="math">a<sup>−1</sup></span>，写出解密式 <span class="math">p = a<sup>−1</sup>(C − b) mod 26</span>。</li>
+      </ol>
+      <div class="example-box">
+        <strong>【原题 3.3 示范】密文 B 最多，U 次之</strong><br>
+        <span class="math">e=4, t=19, B=1, U=20</span>。<br>
+        <span class="math">15a ≡ 20−1 = 19 (mod 26)</span> ⇒ <span class="math">a = 7×19 = 133 ≡ <strong>3</strong></span>；<br>
+        <span class="math">b = 1 − 4×3 = −11 ≡ <strong>15</strong> (mod 26)</span>。查表 <span class="math">3<sup>−1</sup>=9</span>。<br>
+        答案：<span class="ans-hl">a=3, b=15, C=(3p+15) mod 26, p=9(C−15) mod 26</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">古典 3</span>Vigenère（维吉尼亚）加解密</div>
+        <div class="tag-ref">原题 3.19</div>
+      </div>
+      <div class="formula-box">
+        <strong>加密：</strong><span class="math">c<sub>i</sub>=(p<sub>i</sub>+k<sub>i</sub>) mod 26</span> &nbsp;|&nbsp; <strong>解密：</strong><span class="math">p<sub>i</sub>=(c<sub>i</sub>−k<sub>i</sub>) mod 26</span>
+      </div>
+      <ol class="steps">
+        <li>把关键词不断循环抄写，拉长到和明文<strong>一样长</strong>。</li>
+        <li>查 P2【工具1】把明文和密钥全转成 0~25 数字。</li>
+        <li>加密上下相加（≥26 减 26）；解密上下相减（&lt;0 加 26）。</li>
+        <li>查【工具1】把数字转回字母！</li>
+      </ol>
+      <div class="example-box">
+        <strong>【原题 3.19 示范】明文 <span class="mono">EXPLANATION</span>，关键词 <span class="mono">LEG</span></strong>
+        <table class="std-table center-table compact-table" style="margin-top:2px;">
+          <tr><th>明</th><td>E</td><td>X</td><td>P</td><td>L</td><td>A</td><td>N</td><td>A</td><td>T</td><td>I</td><td>O</td><td>N</td></tr>
+          <tr><th>p<sub>i</sub></th><td>4</td><td>23</td><td>15</td><td>11</td><td>0</td><td>13</td><td>0</td><td>19</td><td>8</td><td>14</td><td>13</td></tr>
+          <tr><th>钥</th><td>L</td><td>E</td><td>G</td><td>L</td><td>E</td><td>G</td><td>L</td><td>E</td><td>G</td><td>L</td><td>E</td></tr>
+          <tr><th>k<sub>i</sub></th><td>11</td><td>4</td><td>6</td><td>11</td><td>4</td><td>6</td><td>11</td><td>4</td><td>6</td><td>11</td><td>4</td></tr>
+          <tr><th>和</th><td>15</td><td>1</td><td>21</td><td>22</td><td>4</td><td>19</td><td>11</td><td>23</td><td>14</td><td>25</td><td>17</td></tr>
+          <tr><th>密</th><td><strong>P</strong></td><td><strong>B</strong></td><td><strong>V</strong></td><td><strong>W</strong></td><td><strong>E</strong></td><td><strong>T</strong></td><td><strong>L</strong></td><td><strong>X</strong></td><td><strong>O</strong></td><td><strong>Z</strong></td><td><strong>R</strong></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 4: CLASSICAL PART 2 ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">🏛️ 第一大题战区：古典密码学（下）—— Playfair 保姆级图解 &amp; 矩阵求逆</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">古典 4</span>Playfair 构方阵 + 双字母加密/解密（零基础保姆级步骤）</div>
+      <div class="tag-ref">对应原题 3.10 &amp; 3.11(a)</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="lbl">第一步：怎么用关键词画 5×5 方阵？（原题 3.10）</div>
+        <ol class="steps" style="font-size:8.3pt;">
+          <li>全部大写，<strong>I 和 J 合并占同一格</strong>（写为 <span class="mono">I/J</span>）。</li>
+          <li>把关键词从左到右<strong>去重</strong>（只留第1次出现，<strong>绝不插 X！</strong>）。<br>例：<span class="mono">OCCURRENCE</span> → 去重成 <span class="mono">O C U R E N</span>。</li>
+          <li>后面按 A~Z 顺序补齐没出现过的字母（共25格），<strong>每行5个逐行填入</strong>！</li>
+        </ol>
+        <div class="two-col" style="margin-top:3px;">
+          <div>
+            <div class="small-note"><strong>(a) LARGEST 方阵</strong></div>
+            <table class="pf-mat">
+              <tr><td>L</td><td>A</td><td>R</td><td>G</td><td>E</td></tr>
+              <tr><td>S</td><td>T</td><td>B</td><td>C</td><td>D</td></tr>
+              <tr><td>F</td><td>H</td><td>I/J</td><td>K</td><td>M</td></tr>
+              <tr><td>N</td><td>O</td><td>P</td><td>Q</td><td>U</td></tr>
+              <tr><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="small-note"><strong>(b) OCCURRENCE 方阵</strong></div>
+            <table class="pf-mat">
+              <tr><td>O</td><td>C</td><td>U</td><td>R</td><td>E</td></tr>
+              <tr><td>N</td><td>A</td><td>B</td><td>D</td><td>F</td></tr>
+              <tr><td>G</td><td>H</td><td>I/J</td><td>K</td><td>L</td></tr>
+              <tr><td>M</td><td>P</td><td>Q</td><td>S</td><td>T</td></tr>
+              <tr><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="warn-box" style="margin-top:5px;">
+          <strong>⚠️ 分组插 X 唯一易错点：</strong><br>
+          只在<strong>同一组内两个字母相同</strong>才插 X（如 <span class="mono">LL→LX L...</span>）。<br>
+          看原题 <span class="mono">MUST SEE</span>：切完是 <span class="mono">MU | ST | SE | EY</span>，两个 <span class="mono">S</span> 分在 <span class="mono">ST</span> 和 <span class="mono">SE</span> 里，两个 <span class="mono">E</span> 分在 <span class="mono">SE</span> 和 <span class="mono">EY</span> 里，<strong>都不在同一组，所以中间不插 X！</strong>只有最后落单的 <span class="mono">E</span> 末尾补 X 成 <span class="mono">EX</span>。
+        </div>
+      </div>
+
+      <div>
+        <div class="lbl">第二步：怎么拿 5×5 方阵把每组“变”成密文？（原题 3.11a）</div>
+        <div class="formula-box" style="font-size:8.2pt;">
+          <strong>先认准方阵（以 3.11(a) 为例，标出行列号方便找）：</strong>
+          <table class="pf-mat" style="margin:3px auto;">
+            <tr><td style="background:#e2e8f0;font-size:7pt;">行列</td><td style="background:#e2e8f0;font-size:7pt;">1</td><td style="background:#e2e8f0;font-size:7pt;">2</td><td style="background:#e2e8f0;font-size:7pt;">3</td><td style="background:#e2e8f0;font-size:7pt;">4</td><td style="background:#e2e8f0;font-size:7pt;">5</td></tr>
+            <tr><td style="background:#e2e8f0;font-size:7pt;">1</td><td>M</td><td>F</td><td>H</td><td>I/J</td><td>K</td></tr>
+            <tr><td style="background:#e2e8f0;font-size:7pt;">2</td><td>U</td><td>N</td><td>O</td><td>P</td><td>Q</td></tr>
+            <tr><td style="background:#e2e8f0;font-size:7pt;">3</td><td>Z</td><td>V</td><td>W</td><td>X</td><td>Y</td></tr>
+            <tr><td style="background:#e2e8f0;font-size:7pt;">4</td><td>E</td><td>L</td><td>A</td><td>R</td><td>G</td></tr>
+            <tr><td style="background:#e2e8f0;font-size:7pt;">5</td><td>D</td><td>S</td><td>T</td><td>B</td><td>C</td></tr>
+          </table>
+          <strong>在表上指着每组 2 个字母，只会出现 3 种情况：</strong><br>
+          <strong>1. 同竖列（↓）：</strong>各往下移 1 格（最底绕回最顶）。<em>[解密：往上移]</em><br>
+          &nbsp;&nbsp;&nbsp;例 <span class="mono">MU</span>：M(1,1)下移→<strong>U</strong>，U(2,1)下移→<strong>Z</strong> ⇒ <strong>UZ</strong>。<br>
+          &nbsp;&nbsp;&nbsp;例 <span class="mono">TO</span>：T(5,3)在底绕回顶→<strong>H</strong>，O(2,3)下移→<strong>W</strong> ⇒ <strong>HW</strong>。<br>
+          <strong>2. 同横行（→）：</strong>各往右移 1 格（最右绕回最左）。<em>[解密：往左移]</em><br>
+          &nbsp;&nbsp;&nbsp;例 <span class="mono">ST</span>：S(5,2)右移→<strong>T</strong>，T(5,3)右移→<strong>B</strong> ⇒ <strong>TB</strong>。<br>
+          &nbsp;&nbsp;&nbsp;例 <span class="mono">GA</span>：G(4,5)在最右绕回最左→<strong>E</strong>，A(4,3)右移→<strong>R</strong> ⇒ <strong>ER</strong>。<br>
+          <strong>3. 斜着（不同行不同列，矩形换列）：</strong><br>
+          &nbsp;&nbsp;&nbsp;<strong>口诀：“自己待在自己的横行，横着走到对方的那一竖列！”</strong><br>
+          &nbsp;&nbsp;&nbsp;例 <span class="mono">SE</span>：S(5行,2列), E(4行,1列) → S待5行找1列得 <strong>D</strong>(5,1)；E待4行找2列得 <strong>L</strong>(4,2) ⇒ <strong>DL</strong>！<br>
+          <span class="small-note">3.11(a) 完整密文：<span class="mono">UZTBDLGZPNNWLGTGTUEROVLDBDUHFPERHWQSRZ</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">古典 5</span>2×2 矩阵求模 26 逆矩阵（Hill 密码核心）</div>
+      <div class="tag-ref">对应原题 3.18(a)</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="formula-box">
+          设 <span class="math">A =</span> <table class="mat"><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table> ，则 <strong><span class="math">A<sup>−1</sup> ≡ (ad−bc)<sup>−1</sup></span> <table class="mat"><tr><td>d</td><td>−b</td></tr><tr><td>−c</td><td>a</td></tr></table> <span class="math">(mod 26)</span></strong>
+        </div>
+        <ol class="steps" style="font-size:8.3pt;">
+          <li>算行列式 <span class="math">D = (ad − bc) mod 26</span>，确认 <span class="math">D</span> 在 P2【工具2】里（不可以是偶数或13）。</li>
+          <li>查 P2【工具2】读出 <span class="math">D<sup>−1</sup></span>。</li>
+          <li>写伴随矩阵：<strong>主对角线 <span class="math">a, d</span> 互换；副对角线 <span class="math">b, c</span> 加负号</strong>。</li>
+          <li>把 <span class="math">D<sup>−1</sup></span> 乘进 4 个数，全部 <span class="math">mod 26</span>（负数加 26 转正），最后算 <span class="math">A·A<sup>−1</sup> mod 26 = I</span> 验算！</li>
+        </ol>
+      </div>
+      <div class="example-box">
+        <strong>【原题 3.18(a) 示范】</strong>求 <span class="math">A =</span> <table class="mat"><tr><td>2</td><td>3</td></tr><tr><td>1</td><td>22</td></tr></table> 模 26 的逆：<br>
+        ① <span class="math">det(A) = 2×22 − 3×1 = 41 ≡ <strong>15</strong> (mod 26)</span>（<span class="math">gcd(15,26)=1</span> 可逆）。<br>
+        ② 查 P2【工具2】：<span class="math">15<sup>−1</sup> ≡ <strong>7</strong> (mod 26)</span>。<br>
+        ③ <span class="math">A<sup>−1</sup> ≡ 7</span> <table class="mat"><tr><td>22</td><td>−3</td></tr><tr><td>−1</td><td>2</td></tr></table> <span class="math">=</span> <table class="mat"><tr><td>154</td><td>−21</td></tr><tr><td>−7</td><td>14</td></tr></table> <span class="math">≡</span> <table class="mat"><tr><td><strong>24</strong></td><td><strong>5</strong></td></tr><tr><td><strong>19</strong></td><td><strong>14</strong></td></tr></table> <span class="math">(mod 26)</span>。<br>
+        ④ 验算：<table class="mat"><tr><td>2</td><td>3</td></tr><tr><td>1</td><td>22</td></tr></table><table class="mat"><tr><td>24</td><td>5</td></tr><tr><td>19</td><td>14</td></tr></table> <span class="math">=</span> <table class="mat"><tr><td>105</td><td>52</td></tr><tr><td>442</td><td>313</td></tr></table> <span class="math">≡</span> <table class="mat"><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table> <span class="math">(mod 26)</span> ✓。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 5: MODULAR ARITHMETIC & INVERSE ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">📐 第二大题战区：模运算与模逆（欧几里得 / 扩展欧几里得 / 同余方程）</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">数论 1</span>欧几里得算法求最大公因子 <span class="math">gcd(a, b)</span></div>
+      <div class="tag-ref">对应原题 2.12(a)</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <ol class="steps">
+          <li><strong>大数放左，小数放右</strong>：写 <span class="math">大数 = 商 × 小数 + 余数</span>。</li>
+          <li><strong>下一行左移</strong>：把上一行的“小数”搬到等号左边，把“余数”搬到除数位置继续除。</li>
+          <li>一直除到<strong>余数为 0</strong>，<strong>上一行的非零余数</strong>就是答案！</li>
+        </ol>
+        <div class="warn-box"><strong>10秒验算：</strong>用两个原数分别除以你的答案，必须都能整除！</div>
+      </div>
+      <div class="example-box">
+        <strong>【原题 2.12(a) 示范】求 <span class="math">gcd(24140, 16762)</span></strong><br>
+        <span class="mono">
+        24140 = 1×16762 + 7378 &nbsp;|&nbsp; 16762 = 2×7378 + 2006<br>
+        &nbsp;7378 = 3×2006 + 1360 &nbsp;&nbsp;|&nbsp; &nbsp;2006 = 1×1360 + 646<br>
+        &nbsp;1360 = 2×646 + 68 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp; &nbsp;&nbsp;646 = 9×68 + <strong>34</strong> ← 答案<br>
+        &nbsp;&nbsp;&nbsp;68 = 2×34 + 0
+        </span><br>
+        最终答案：<span class="ans-hl">gcd(24140, 16762) = 34</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">数论 2</span>扩展欧几里得算法求模乘法逆元 <span class="math">a<sup>−1</sup> mod n</span></div>
+      <div class="tag-ref">对应原题 2.16(a) · 考试必考核心</div>
+    </div>
+    <div class="formula-box">
+      <strong>目标：</strong>求 <span class="math">x</span> 使 <span class="math">a·x ≡ 1 (mod n)</span>（<span class="math">0 &lt; x &lt; n</span>）。<strong>存在条件：</strong><span class="math">gcd(a, n) = 1</span>（若余数不到 1 就归 0，直接答“逆元不存在”）。
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="lbl">★ 零基础防错神器：草稿纸列表法（绝不抄错！）</div>
+        <ol class="steps" style="font-size:8.3pt;">
+          <li>画 3 列：<span class="mono">商 q | 余数 r | 系数 t</span>。</li>
+          <li><strong>固定填前两行：</strong>第1行 <span class="mono">r=n, t=0</span>；第2行 <span class="mono">r=a, t=1</span>。</li>
+          <li><strong>往下逐行套公式：</strong><br>
+            • <span class="mono">q = 上上行r ÷ 上行r</span>（只要整数商）<br>
+            • <span class="mono">新r = 上上行r − q × 上行r</span><br>
+            • <span class="mono">新t = 上上行t − q × 上行t</span></li>
+          <li>当 <strong><span class="mono">新r = 1</span></strong> 时停！此行 <span class="mono">t</span> 即为逆元；<strong>若为负，加 <span class="math">n</span> 转正！</strong></li>
+        </ol>
+        <table class="std-table center-table compact-table">
+          <thead><tr><th>步</th><th>商 q</th><th>余数 r</th><th>t = t<sub>前2</sub> − q·t<sub>前1</sub></th></tr></thead>
+          <tbody>
+            <tr><td>初1</td><td>—</td><td>4321 (n)</td><td>0</td></tr>
+            <tr><td>初2</td><td>—</td><td>1234 (a)</td><td>1</td></tr>
+            <tr><td>1</td><td>3</td><td>619</td><td>0 − 3×1 = −3</td></tr>
+            <tr><td>2</td><td>1</td><td>615</td><td>1 − 1×(−3) = 4</td></tr>
+            <tr><td>3</td><td>1</td><td>4</td><td>−3 − 1×4 = −7</td></tr>
+            <tr><td>4</td><td>153</td><td>3</td><td>4 − 153×(−7) = 1075</td></tr>
+            <tr><td>5</td><td>1</td><td><strong>1 (停!)</strong></td><td>−7 − 1×1075 = <strong>−1082</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="example-box">
+        <strong>【原题 2.16(a) 卷面标准写法】求 <span class="math">1234<sup>−1</sup> mod 4321</span></strong><br>
+        <strong>第一步（辗转相除）：</strong><br>
+        <span class="mono">
+        4321 = 3 × 1234 + 619<br>
+        1234 = 1 × 619 + 615<br>
+        &nbsp;619 = 1 × 615 + 4<br>
+        &nbsp;615 = 153 × 4 + 3<br>
+        &nbsp;&nbsp;&nbsp;4 = 1 × 3 + 1  (gcd=1，逆元存在)
+        </span><br>
+        <strong>第二步（反向代入，从 1=4−3 往上消中间余数）：</strong><br>
+        <span class="mono">
+        1 = 4 − 3 = 4 − (615 − 153×4) = 154×4 − 615<br>
+        &nbsp;&nbsp;= 154(619 − 615) − 615 = 154×619 − 155×615<br>
+        &nbsp;&nbsp;= 154×619 − 155(1234 − 619) = 309×619 − 155×1234<br>
+        &nbsp;&nbsp;= 309(4321 − 3×1234) − 155×1234<br>
+        &nbsp;&nbsp;= 309×4321 − <strong>1082</strong>×1234
+        </span><br>
+        <strong>第三步（负数转正 + 验算）：</strong><br>
+        <span class="math">−1082 mod 4321 = 4321 − 1082 = <strong>3239</strong></span>。<br>
+        验算：<span class="mono">1234 × 3239 = 3996926 = 925×4321 + 1</span> ✓。<br>
+        最终答案：<span class="ans-hl">1234<sup>−1</sup> ≡ 3239 (mod 4321)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">数论 3</span>求解一次同余方程 <span class="math">ax ≡ b (mod n)</span></div>
+      <div class="tag-ref">对应原题 2.3</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <ol class="steps">
+          <li><strong>先化简：</strong>把 <span class="math">a</span> 和 <span class="math">b</span> 都先对 <span class="math">n</span> 取余，让数字变小！</li>
+          <li><strong>乘逆元：</strong>找 <span class="math">a<sup>−1</sup> mod n</span>（小数查 P2【工具3】，大数用【数论2】），两边同乘 <span class="math">a<sup>−1</sup></span> 得 <span class="math">x ≡ a<sup>−1</sup>·b (mod n)</span>，化为最小非负解 <span class="math">x<sub>0</sub></span>。</li>
+          <li><strong>写通解：</strong><span class="math">x = x<sub>0</sub> + n·t (t ∈ ℤ)</span>。</li>
+        </ol>
+      </div>
+      <div class="example-box">
+        <strong>【原题 2.3 示范】</strong><br>
+        (a) <span class="math">5x≡4 (mod 3)</span> → <span class="math">2x≡1</span> → 乘 <span class="math">2<sup>−1</sup>=2</span> ⇒ <span class="math">x≡2 (mod 3)</span>，全解 <strong><span class="math">x=2+3t</span></strong>。<br>
+        (b) <span class="math">7x≡6 (mod 5)</span> → <span class="math">2x≡1</span> → 乘 <span class="math">2<sup>−1</sup>=3</span> ⇒ <span class="math">x≡3 (mod 5)</span>，全解 <strong><span class="math">x=3+5t</span></strong>。<br>
+        (c) <span class="math">9x≡8 (mod 7)</span> → <span class="math">2x≡1</span> → 乘 <span class="math">2<sup>−1</sup>=4</span> ⇒ <span class="math">x≡4 (mod 7)</span>，全解 <strong><span class="math">x=4+7t</span></strong>。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 6: FERMAT, EULER, PROOF, GROUP ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">📐 第二大题战区（续）：费马/欧拉降幂 · 欧拉函数 · 证明与群论模板</div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">数论 4</span>费马小定理（与欧拉定理）降幂</div>
+        <div class="tag-ref">原题 2.20</div>
+      </div>
+      <div class="formula-box">
+        <strong>费马小定理：</strong>素数 <span class="math">p</span> 且 <span class="math">gcd(a,p)=1</span> ⇒ <strong><span class="math">a<sup>p−1</sup> ≡ 1 (mod p)</span></strong>。<br>
+        <strong>欧拉定理（合数模）：</strong><span class="math">gcd(a,n)=1</span> ⇒ <strong><span class="math">a<sup>φ(n)</sup> ≡ 1 (mod n)</span></strong>。
+      </div>
+      <ol class="steps">
+        <li>确认 <span class="math">p</span> 是素数且不能整除 <span class="math">a</span>。</li>
+        <li>拿<strong>指数 <span class="math">k</span> 除以 <span class="math">(p−1)</span></strong> 得余数 <span class="math">r</span>，直接算 <strong><span class="math">a<sup>r</sup> mod p</span></strong>！</li>
+      </ol>
+      <div class="example-box">
+        <strong>【原题 2.20 示范】计算 <span class="math">3<sup>201</sup> mod 11</span></strong><br>
+        ① <span class="math">p=11</span> 为素数且 <span class="math">gcd(3,11)=1</span>，故 <span class="math">3<sup>10</sup> ≡ 1 (mod 11)</span>。<br>
+        ② <span class="math">201 = 20 × 10 + 1</span>。<br>
+        ③ <span class="math">3<sup>201</sup> = (3<sup>10</sup>)<sup>20</sup>·3<sup>1</sup> ≡ 1<sup>20</sup>·3 = <strong>3</strong> (mod 11)</span>。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">数论 5</span>计算欧拉函数 <span class="math">φ(n)</span></div>
+        <div class="tag-ref">原题 2.27(c)</div>
+      </div>
+      <div class="formula-box">
+        ① 素数 <span class="math">p</span>：<span class="math">φ(p) = p − 1</span><br>
+        ② 素数幂 <span class="math">p<sup>k</sup></span>：<span class="math">φ(p<sup>k</sup>) = p<sup>k</sup> − p<sup>k−1</sup></span><br>
+        ③ 互素可拆：<span class="math">gcd(m,n)=1 ⇒ φ(mn) = φ(m)φ(n)</span><br>
+        ④ 通式：<span class="math">φ(n) = n(1−1/p<sub>1</sub>)…(1−1/p<sub>r</sub>)</span>
+      </div>
+      <div class="example-box">
+        <strong>【原题 2.27(c) 示范】计算 <span class="math">φ(231)</span></strong><br>
+        ① 查 P2 素数表分解：<span class="math">231 = 3 × 77 = 3 × 7 × 11</span>。<br>
+        ② 3, 7, 11 两两互素：<br>
+        <span class="math">φ(231) = φ(3)φ(7)φ(11) = 2 × 6 × 10 = <strong>120</strong></span>。
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">数论 6</span>模加 / 减 / 乘法性质证明模板</div>
+        <div class="tag-ref">原题 2.9 · 照抄</div>
+      </div>
+      <div class="template-box">
+        <strong>📝 卷面直接照抄：</strong><br>
+        由带余除法，存在整数 <span class="math">q, s</span> 及唯一余数 <span class="math">r, t</span>（<span class="math">0 ≤ r, t &lt; n</span>），使得 <span class="math">a = qn + r, b = sn + t</span>，即 <span class="math">a mod n = r, b mod n = t</span>。<br>
+        <strong>【减法】</strong>两式相减：<span class="math">a − b = (q − s)n + (r − t)</span>。故 <span class="math">(a − b) − (r − t)</span> 是 <span class="math">n</span> 的整数倍，即 <span class="math">a − b ≡ r − t (mod n)</span>。两边取最小非负余数得 <span class="math">(a−b) mod n = [(a mod n)−(b mod n)] mod n</span>。<em>（考加法把 − 改 +）</em><br>
+        <strong>【乘法】</strong>两式相乘：<span class="math">ab = (qn+r)(sn+t) = n(qsn+qt+sr)+rt</span>。故 <span class="math">ab − rt</span> 是 <span class="math">n</span> 的整数倍，即 <span class="math">ab ≡ rt (mod n)</span>。两边取余得 <span class="math">(ab) mod n = [(a mod n)(b mod n)] mod n</span>。证毕。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">数论 7</span>判断集合与运算是否构成群模板</div>
+        <div class="tag-ref">原题 5.2 · 照抄</div>
+      </div>
+      <div class="template-box">
+        <strong>⚡ 结论秒杀：</strong>加法 <span class="math">(ℤ<sub>n</sub>, +)</span> <strong>永远是交换群</strong>；含 0 乘法 <span class="math">(ℤ<sub>n</sub>, ×)</span> <strong>永远不是群</strong>（0 无乘法逆元）。<br>
+        <strong>📝 原题 5.2 照抄（<span class="math">ℤ<sub>3</sub> = {0, 1, 2}</span>）：</strong><br>
+        <strong>(a) 模 3 加法：</strong>先画 3×3 运算表（行：<span class="mono">0,1,2 / 1,2,0 / 2,0,1</span>）。<br>
+        ① 封闭性：表中结果全在 <span class="math">{0,1,2}</span> 内；② 结合律：整数加法满足结合律，故模 3 加法满足；③ 单位元：0 满足 <span class="math">a+0≡a (mod 3)</span>；④ 逆元：0↔0，1↔2，2↔1；⑤ 交换律：满足。故 <strong><span class="math">(ℤ<sub>3</sub>, +)</span> 构成交换群</strong>。<br>
+        <strong>(b) 模 3 乘法：</strong>画运算表（行：<span class="mono">0,0,0 / 0,1,2 / 0,2,1</span>）。乘法单位元为 1，但对任意 <span class="math">x ∈ ℤ<sub>3</sub></span> 有 <span class="math">0·x ≡ 0 ≠ 1 (mod 3)</span>，<strong>0 无乘法逆元</strong>，故 <strong><span class="math">(ℤ<sub>3</sub>, ×)</span> 不构成群</strong>。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 7: RSA ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">🔐 第三大题战区：RSA 公钥密码算法（全题型填空式模板）</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">RSA 总纲</span>拿到 RSA 题目先抄这 4 条核心公式（模数千万别混！）</div>
+      <div class="tag-ref">对应原题 9.2(a)(c) &amp; 9.3</div>
+    </div>
+    <div class="formula-box">
+      ① 算模数与欧拉函数：<strong><span class="math">n = p × q</span></strong>，<strong><span class="math">φ(n) = (p − 1)(q − 1)</span></strong>；检查 <span class="math">gcd(e, φ(n)) = 1</span>。<br>
+      ② 算私钥指数 <span class="math">d</span>：解 <strong><span class="math">e · d ≡ 1 (mod φ(n))</span></strong>（用 P5 列表法求逆元，<strong>⚠️ 模的是 <span class="math">φ(n)</span>，不是 <span class="math">n</span>！</strong>）。<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ 公钥记为 <strong><span class="math">(e, n)</span></strong>，私钥记为 <strong><span class="math">(d, n)</span></strong>。<br>
+      ③ 加密：<strong><span class="math">C = M<sup>e</sup> mod n</span></strong> &nbsp;&nbsp;|&nbsp;&nbsp; ④ 解密：<strong><span class="math">M = C<sup>d</sup> mod n</span></strong>（用 P2【工具5】反复平方法算！）。<br>
+      <span class="small-note"><em>（附：若考 <strong>RSA 数字签名</strong>，把加密解密反过来即可：签名 <span class="math">S = M<sup>d</sup> mod n</span>，验证 <span class="math">M = S<sup>e</sup> mod n</span>。）</em></span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">RSA 题型 A</span>已知 <span class="math">p, q, e, M</span> 求公私钥并加解密</div>
+        <div class="tag-ref">原题 9.2(a)(c)</div>
+      </div>
+      <div class="example-box">
+        <strong>【原题 9.2(a) 完整示范】<span class="math">p=3, q=11, e=7, M=5</span></strong><br>
+        <strong>1.</strong> <span class="math">n = 3×11 = 33</span>；<span class="math">φ(n) = (3−1)(11−1) = 20</span>。<br>
+        <strong>2.</strong> 解 <span class="math">7d ≡ 1 (mod 20)</span>：试算 <span class="math">7×3=21≡1</span> ⇒ <strong><span class="math">d = 3</span></strong>。<br>
+        &nbsp;&nbsp;&nbsp;公钥 <strong><span class="math">(7, 33)</span></strong>，私钥 <strong><span class="math">(3, 33)</span></strong>。<br>
+        <strong>3. 加密 <span class="math">C = 5<sup>7</sup> mod 33</span></strong>（拆指数 <span class="math">7 = 4+2+1</span>）：<br>
+        &nbsp;&nbsp;&nbsp;<span class="math">5<sup>2</sup> = 25</span>；<span class="math">5<sup>4</sup> = 25<sup>2</sup> = 625 ≡ 31 (mod 33)</span>；<br>
+        &nbsp;&nbsp;&nbsp;<span class="math">C ≡ 31×25×5 ≡ 16×5 = 80 ≡ <strong>14</strong> (mod 33)</span>。<br>
+        <strong>4. 解密 <span class="math">M = 14<sup>3</sup> mod 33</span></strong>：<br>
+        &nbsp;&nbsp;&nbsp;<span class="math">14<sup>2</sup>=196≡31</span>；<span class="math">14<sup>3</sup>≡31×14=434≡<strong>5</strong> (mod 33)</span>（还原原明文 ✓）。<br>
+        <hr style="border:none;border-top:1px dashed #94a3b8;margin:4px 0;">
+        <strong>【原题 9.2(c) 完整示范】<span class="math">p=7, q=11, e=17, M=8</span></strong><br>
+        <strong>1.</strong> <span class="math">n = 77</span>；<span class="math">φ(n) = 6×10 = 60</span>。<br>
+        <strong>2.</strong> 用 P5 列表法求 <span class="math">17<sup>−1</sup> mod 60</span>：得 <span class="math">−7 ≡ <strong>53</strong> (mod 60)</span>（验 <span class="math">17×53=901=15×60+1</span>）。公钥 <strong><span class="math">(17, 77)</span></strong>，私钥 <strong><span class="math">(53, 77)</span></strong>。<br>
+        <strong>3. 加密 <span class="math">C = 8<sup>17</sup> mod 77</span></strong>（<span class="math">17=16+1</span>）：<br>
+        &nbsp;&nbsp;&nbsp;<span class="math">8<sup>2</sup>=64, 8<sup>4</sup>≡15, 8<sup>8</sup>≡71, 8<sup>16</sup>≡36</span> ⇒ <span class="math">C ≡ 36×8 = 288 ≡ <strong>57</strong></span>。<br>
+        <strong>4. 解密 <span class="math">M = 57<sup>53</sup> mod 77</span></strong>（<span class="math">53=32+16+4+1</span>）：<br>
+        &nbsp;&nbsp;&nbsp;<span class="math">57<sup>2</sup>≡15, 57<sup>4</sup>≡71, 57<sup>8</sup>≡36, 57<sup>16</sup>≡64, 57<sup>32</sup>≡15</span><br>
+        &nbsp;&nbsp;&nbsp;⇒ <span class="math">M ≡ 15×64×71×57 ≡ <strong>8</strong> (mod 77)</span> ✓。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">RSA 题型 B</span>已知密文 <span class="math">C</span> 与公钥 <span class="math">(e, n)</span> 求明文</div>
+        <div class="tag-ref">原题 9.3</div>
+      </div>
+      <div class="template-box">
+        <strong>📝 零基础四步填空套路：</strong><br>
+        ① <strong>拆模数：</strong>查 P2【工具6】素数表，把 <span class="math">n</span> 拆成两个素数 <span class="math">n = p × q</span>；<br>
+        ② <strong>算欧拉函数：</strong><span class="math">φ(n) = (p − 1)(q − 1)</span>；<br>
+        ③ <strong>求私钥 <span class="math">d</span>：</strong>解 <span class="math">e·d ≡ 1 (mod φ(n))</span>；<br>
+        ④ <strong>解密 + 验算：</strong>算 <span class="math">M = C<sup>d</sup> mod n</span>，然后用 <span class="math">M<sup>e</sup> mod n</span> 验算看是不是等于题目给的 <span class="math">C</span>！
+      </div>
+      <div class="example-box">
+        <strong>【原题 9.3 示范】已知截获密文 <span class="math">C=10</span>，公钥 <span class="math">e=5, n=35</span></strong><br>
+        ① 分解模数：<span class="math">35 = 5 × 7</span>（即 <span class="math">p=5, q=7</span>）。<br>
+        ② <span class="math">φ(35) = (5 − 1)(7 − 1) = 4 × 6 = 24</span>。<br>
+        ③ 求私钥：<span class="math">5d ≡ 1 (mod 24)</span>，因 <span class="math">5×5=25≡1</span>，得 <strong><span class="math">d = 5</span></strong>。<br>
+        ④ 解密：<span class="math">M = 10<sup>5</sup> mod 35</span>：<br>
+        &nbsp;&nbsp;&nbsp;<span class="math">10<sup>2</sup>=100≡30</span>；<span class="math">10<sup>4</sup>≡30<sup>2</sup>=900≡25</span>；<span class="math">10<sup>5</sup>≡25×10=250≡<strong>5</strong></span>。<br>
+        ⑤ 验算：<span class="math">5<sup>5</sup> = 3125 = 89×35 + 10 ≡ 10 (mod 35)</span> ✓。<br>
+        最终答案：<span class="ans-hl">M = 5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 8: DH & ELGAMAL & PUBLIC-KEY ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">🔑 第四 &amp; 五大题战区：Diffie–Hellman / ElGamal / 公钥密码学总览</div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">第四大题</span>Diffie–Hellman (DH) 密钥交换</div>
+        <div class="tag-ref">原题 10.1</div>
+      </div>
+      <div class="formula-box">
+        公开：素数 <span class="math">q</span>，原根 <span class="math">α</span>；私钥：<span class="math">X<sub>A</sub>, X<sub>B</sub></span>。<br>
+        ① 双方公钥：<strong><span class="math">Y<sub>A</sub> = α<sup>X<sub>A</sub></sup> mod q</span></strong>，<strong><span class="math">Y<sub>B</sub> = α<sup>X<sub>B</sub></sup> mod q</span></strong><br>
+        ② 共享密钥：<strong><span class="math">K = Y<sub>B</sub><sup>X<sub>A</sub></sup> mod q = Y<sub>A</sub><sup>X<sub>B</sub></sup> mod q</span></strong>
+      </div>
+      <div class="small-note">💡 <strong>省时技巧：</strong>算共享密钥用<strong>私钥小的那一方</strong>算最快；有时间再算另一方，相等就 100% 全对！</div>
+      <div class="example-box">
+        <strong>【原题 10.1 示范】<span class="math">q=71, α=7, X<sub>A</sub>=5, X<sub>B</sub>=12</span></strong><br>
+        (a) <span class="math">Y<sub>A</sub> = 7<sup>5</sup> mod 71</span>：<span class="math">7<sup>2</sup>=49, 7<sup>4</sup>=2401≡58</span> ⇒ <span class="math">58×7=406≡<strong>51</strong></span>。<br>
+        (b) <span class="math">Y<sub>B</sub> = 7<sup>12</sup> mod 71</span>：<span class="math">7<sup>8</sup>≡58<sup>2</sup>≡27</span> ⇒ <span class="math">27×58=1566≡<strong>4</strong></span>。<br>
+        (c) 共享密钥：<br>
+        &nbsp;• A算：<span class="math">K<sub>A</sub> = 4<sup>5</sup> mod 71</span>：<span class="math">4<sup>2</sup>=16, 4<sup>4</sup>=256≡43</span> ⇒ <span class="math">43×4=172≡<strong>30</strong></span>。<br>
+        &nbsp;• B验：<span class="math">K<sub>B</sub> = 51<sup>12</sup> mod 71 ≡ <strong>30</strong></span>（一致 ✓）。<br>
+        答案：<span class="ans-hl">Y<sub>A</sub>=51, Y<sub>B</sub>=4, K=30</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge">第五大题</span>ElGamal 加密、解密与反推 <span class="math">k</span></div>
+        <div class="tag-ref">原题 10.6</div>
+      </div>
+      <div class="formula-box">
+        公开：素数 <span class="math">q</span>，原根 <span class="math">α</span>，B 的公钥 <span class="math">Y<sub>B</sub>（= α<sup>X<sub>B</sub></sup> mod q）</span>。<br>
+        <strong>加密（随机选 <span class="math">k</span>，加密 <span class="math">M</span>）：</strong><br>
+        ① 临时密钥：<strong><span class="math">K<sub>tmp</sub> = Y<sub>B</sub><sup>k</sup> mod q</span></strong><br>
+        ② 密文对：<strong><span class="math">C<sub>1</sub> = α<sup>k</sup> mod q</span></strong>，<strong><span class="math">C<sub>2</sub> = M·K<sub>tmp</sub> mod q</span></strong>，写作 <span class="math">C=(C<sub>1</sub>,C<sub>2</sub>)</span><br>
+        <strong>解密：</strong><span class="math">K<sub>tmp</sub> = C<sub>1</sub><sup>X<sub>B</sub></sup> mod q</span>，<strong><span class="math">M = C<sub>2</sub>·K<sub>tmp</sub><sup>−1</sup> mod q</span></strong>。
+      </div>
+      <div class="example-box">
+        <strong>【原题 10.6 示范】<span class="math">q=71, α=7, Y<sub>B</sub>=3, M=30</span></strong><br>
+        <strong>(a) <span class="math">k=2</span>：</strong><span class="math">K<sub>tmp</sub>=3<sup>2</sup>=<strong>9</strong></span>；<span class="math">C<sub>1</sub>=7<sup>2</sup>=<strong>49</strong></span>；<span class="math">C<sub>2</sub>=30×9=270≡<strong>57</strong></span> ⇒ <span class="math">C=(49,57)</span>。<br>
+        <strong>(b) 已知 <span class="math">C<sub>1</sub>=59</span> 求 <span class="math">C<sub>2</sub></span>：</strong><br>
+        ① 从 <span class="math">k=1,2,3…</span> 试算找 <span class="math">k</span>：<span class="math">7<sup>1</sup>=7, 7<sup>2</sup>=49, 7<sup>3</sup>=343≡<strong>59</strong></span> ⇒ <span class="math">k=3</span>！<br>
+        ② <span class="math">K<sub>tmp</sub>=3<sup>3</sup>=27</span>；<span class="math">C<sub>2</sub>=30×27=810≡<strong>29</strong> (mod 71)</span>。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">公钥综述</span>公钥密码学核心考点与四大体制防混总表（防考概念简答/对比题）</div>
+      <div class="tag-ref">考前必看</div>
+    </div>
+    <table class="std-table compact-table">
+      <thead>
+        <tr><th style="width:14%;">算法名称</th><th style="width:20%;">依赖的数学难题</th><th style="width:26%;">公开参数与公钥</th><th style="width:13%;">私钥</th><th style="width:27%;">核心公式</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>RSA</strong></td><td>大整数因数分解</td><td><span class="math">n=pq</span>，公钥 <span class="math">(e, n)</span></td><td><span class="math">d = e<sup>−1</sup> mod φ(n)</span></td><td><span class="math">C=M<sup>e</sup> mod n</span>；<span class="math">M=C<sup>d</sup> mod n</span></td></tr>
+        <tr><td><strong>Diffie–Hellman</strong></td><td>离散对数问题</td><td>素数 <span class="math">q</span>、原根 <span class="math">α</span>；<span class="math">Y<sub>A</sub>=α<sup>X<sub>A</sub></sup> mod q</span></td><td><span class="math">X<sub>A</sub>, X<sub>B</sub></span></td><td>共享密钥 <span class="math">K = Y<sub>B</sub><sup>X<sub>A</sub></sup> = Y<sub>A</sub><sup>X<sub>B</sub></sup> mod q</span></td></tr>
+        <tr><td><strong>ElGamal</strong></td><td>离散对数问题</td><td>素数 <span class="math">q</span>、原根 <span class="math">α</span>、公钥 <span class="math">Y<sub>B</sub></span></td><td><span class="math">X<sub>B</sub></span> + 随机 <span class="math">k</span></td><td><span class="math">K<sub>tmp</sub>=Y<sub>B</sub><sup>k</sup>, C<sub>1</sub>=α<sup>k</sup>, C<sub>2</sub>=M·K<sub>tmp</sub> (mod q)</span></td></tr>
+        <tr><td><strong>椭圆曲线 ECC</strong></td><td>椭圆曲线离散对数</td><td><span class="math">E<sub>p</sub>(a,b)</span>、基点 <span class="math">G</span>、公钥 <span class="math">P<sub>A</sub>=n<sub>A</sub>G</span></td><td>整数 <span class="math">n<sub>A</sub></span></td><td>倍点 <span class="math">2G</span> 与加点 <span class="math">P+Q</span>（分母求逆元）</td></tr>
+      </tbody>
+    </table>
+    <div class="template-box" style="margin-top:4px;font-size:8.3pt;">
+      <strong>📝 若考简答“公钥密码体制 6 要素 / 公钥 vs 对称密码区别”可直接抄：</strong><br>
+      • <strong>公钥加密过程：</strong>发送方用接收方的<strong>公钥</strong>加密（保证保密性），接收方用自己的<strong>私钥</strong>解密；<strong>数字签名：</strong>发送方用自己<strong>私钥</strong>签名（保证认证性/不可否认），接收方用发送方<strong>公钥</strong>验证。<br>
+      • <strong>vs 对称密码：</strong>对称密码加解密用<strong>同一密钥</strong>（速度快、适合大数据加密，但密钥分发难）；公钥密码用<strong>公私两把密钥</strong>（解决密钥分发与数字签名问题，但计算慢，常用于协商对称密钥或签名）。<br>
+      • <strong>注：DH 只能用于密钥交换（不能直接加解密）</strong>，且基础 DH 无身份认证易受中间人攻击；ElGamal 同一明文因每次选不同随机数 <span class="math">k</span> 而密文不同（概率加密）。
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 9: ECC ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">📈 第六大题战区：椭圆曲线 ECC 点运算（零基础保姆级专页）</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">ECC 总纲</span>曲线检验 + 倍点 <span class="math">2G</span> + 加点 <span class="math">P+Q</span> 全套填空公式</div>
+      <div class="tag-ref">对应原题 10.14</div>
+    </div>
+    <div class="formula-box">
+      曲线 <span class="math">E<sub>p</sub>(a, b)</span> 方程：<strong><span class="math">y<sup>2</sup> ≡ x<sup>3</sup> + ax + b (mod p)</span></strong>。<br>
+      <strong>① 非奇异条件：</strong>算 <span class="math">(4a<sup>3</sup> + 27b<sup>2</sup>) mod p ≠ 0</span>。 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>② 点在曲线上检验：</strong>把点 <span class="math">(x,y)</span> 代入，算 <span class="math">y<sup>2</sup> mod p</span> 必须等于 <span class="math">(x<sup>3</sup>+ax+b) mod p</span>。<br>
+      <strong>⚠️ 最核心提醒：公式里的 <span class="math">(…)<sup>−1</sup></span> 不是倒数小数，而是“先算括号里模 <span class="math">p</span> 的正余数，再去 P2【工具3】查它的模 <span class="math">p</span> 逆元”！</strong>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="template-box">
+          <strong>公式 A：算倍点 <span class="math">2P = P + P</span>（比如算 <span class="math">2G, 4G</span>）</strong><br>
+          已知 <span class="math">P = (x<sub>P</sub>, y<sub>P</sub>)</span> 且 <span class="math">y<sub>P</sub> ≠ 0</span>：<br>
+          • 第1步（算分子）：<span class="math">U = (3x<sub>P</sub><sup>2</sup> + a) mod p</span><br>
+          • 第2步（算分母并查逆元）：<span class="math">V = (2y<sub>P</sub>) mod p</span>，查 P2 工具3得 <span class="math">V<sup>−1</sup></span><br>
+          • 第3步（算斜率）：<strong><span class="math">λ = (U × V<sup>−1</sup>) mod p</span></strong><br>
+          • 第4步（算新坐标）：<br>
+          &nbsp;&nbsp;<strong><span class="math">x<sub>2P</sub> = (λ<sup>2</sup> − 2x<sub>P</sub>) mod p</span></strong><br>
+          &nbsp;&nbsp;<strong><span class="math">y<sub>2P</sub> = [λ(x<sub>P</sub> − x<sub>2P</sub>) − y<sub>P</sub>] mod p</span></strong><br>
+          <hr style="border:none;border-top:1px dashed #64748b;margin:4px 0;">
+          <strong>公式 B：算异点相加 <span class="math">P + Q</span>（比如算 <span class="math">3G = G + 2G</span>）</strong><br>
+          已知 <span class="math">P = (x<sub>P</sub>, y<sub>P</sub>)</span>，<span class="math">Q = (x<sub>Q</sub>, y<sub>Q</sub>)</span> 且 <span class="math">x<sub>P</sub> ≠ x<sub>Q</sub></span>：<br>
+          • 第1步（算分子）：<span class="math">U = (y<sub>Q</sub> − y<sub>P</sub>) mod p</span><br>
+          • 第2步（算分母并查逆元）：<span class="math">V = (x<sub>Q</sub> − x<sub>P</sub>) mod p</span>，查表得 <span class="math">V<sup>−1</sup></span><br>
+          • 第3步（算斜率）：<strong><span class="math">λ = (U × V<sup>−1</sup>) mod p</span></strong><br>
+          • 第4步（算新坐标）：<br>
+          &nbsp;&nbsp;<strong><span class="math">x<sub>P+Q</sub> = (λ<sup>2</sup> − x<sub>P</sub> − x<sub>Q</sub>) mod p</span></strong><br>
+          &nbsp;&nbsp;<strong><span class="math">y<sub>P+Q</sub> = [λ(x<sub>P</sub> − x<sub>P+Q</sub>) − y<sub>P</sub>] mod p</span></strong><br>
+          <span class="small-note"><em>（若遇到 <span class="math">x<sub>P</sub>=x<sub>Q</sub></span> 且 <span class="math">y<sub>P</sub>+y<sub>Q</sub>≡0 (mod p)</span>，结果为无穷远点 <span class="math">O</span>。）</em></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="example-box">
+          <strong>【原题 10.14 完整示范】<span class="math">E<sub>11</sub>(1, 6)</span>：<span class="math">y<sup>2</sup> ≡ x<sup>3</sup> + x + 6 (mod 11)</span>，<span class="math">G=(2,7)</span>，求 <span class="math">2G, 3G</span></strong><br>
+          <strong>① 检验：</strong><br>
+          • 非奇异：<span class="math">4×1<sup>3</sup> + 27×6<sup>2</sup> = 976 ≡ 8 ≠ 0 (mod 11)</span> ✓。<br>
+          • 点在曲线上：<span class="math">7<sup>2</sup>=49≡5</span>，<span class="math">2<sup>3</sup>+2+6=16≡5 (mod 11)</span> ✓。<br>
+          <strong>② 求 <span class="math">2G</span>（套公式 A，<span class="math">a=1, p=11</span>）：</strong><br>
+          • 分子 <span class="math">U = 3×2<sup>2</sup> + 1 = 13 ≡ <strong>2</strong> (mod 11)</span><br>
+          • 分母 <span class="math">V = 2×7 = 14 ≡ <strong>3</strong> (mod 11)</span> → 查 P2【工具3】mod 11 得 <span class="math">3<sup>−1</sup> = <strong>4</strong></span>！<br>
+          • 斜率 <span class="math">λ = 2 × 4 = <strong>8</strong> (mod 11)</span><br>
+          • <span class="math">x<sub>2G</sub> = 8<sup>2</sup> − 2×2 = 60 ≡ <strong>5</strong> (mod 11)</span><br>
+          • <span class="math">y<sub>2G</sub> = 8×(2 − 5) − 7 = −31</span> → 加 <span class="math">11×3</span> 转正得 <strong><span class="math">2</span></strong>！<br>
+          ⇒ <strong><span class="math">2G = (5, 2)</span></strong>（代回验算：<span class="math">2<sup>2</sup>=4</span>，<span class="math">5<sup>3</sup>+5+6=136≡4</span> ✓）。<br>
+          <strong>③ 求 <span class="math">3G = G + 2G</span>（套公式 B，<span class="math">P=(2,7), Q=(5,2)</span>）：</strong><br>
+          • 分子 <span class="math">U = 2 − 7 = −5</span>（可保留 −5 或转正成 6）<br>
+          • 分母 <span class="math">V = 5 − 2 = <strong>3</strong></span> → 查表 <span class="math">3<sup>−1</sup> = <strong>4</strong></span>！<br>
+          • 斜率 <span class="math">λ = (−5) × 4 = −20</span> → 加 <span class="math">11×2</span> 转正得 <strong><span class="math">2</span></strong>！<br>
+          • <span class="math">x<sub>3G</sub> = 2<sup>2</sup> − 2 − 5 = −3</span> → 加 11 得 <strong><span class="math">8</span></strong>！<br>
+          • <span class="math">y<sub>3G</sub> = 2×(2 − 8) − 7 = −19</span> → 加 <span class="math">11×2</span> 得 <strong><span class="math">3</span></strong>！<br>
+          ⇒ <strong><span class="math">3G = (8, 3)</span></strong>（代回验算：<span class="math">3<sup>2</sup>=9</span>，<span class="math">8<sup>3</sup>+8+6=526≡9</span> ✓）。
+        </div>
+        <div class="warn-box">
+          <strong>❓ 考场卡壳 Q&amp;A：</strong><br>
+          • <strong>分母算出负数怎么办？</strong>比如 <span class="math">V = x<sub>Q</sub> − x<sub>P</sub> = −3 (mod 11)</span>，先加 11 变成正数 <span class="math">8</span>，再去 P2 工具3查 <span class="math">8<sup>−1</sup> = 7</span>！<br>
+          • <strong>求 <span class="math">4G</span> 或 <span class="math">5G</span> 怎么办？</strong>算 <span class="math">4G</span> 就拿 <span class="math">2G</span> 套公式 A；算 <span class="math">5G</span> 就算 <span class="math">G + 4G</span> 或 <span class="math">2G + 3G</span> 套公式 B！
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 10: BACKUP DES/AES ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">📦 备用附录区（P10–P12）：DES / AES 原理对比与一轮模拟（防冷门题）</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">备用 1</span>证明 DES 解密是加密的逆过程（Feistel 结构）</div>
+      <div class="tag-ref">原题 4.7 · 照抄模板</div>
+    </div>
+    <div class="template-box" style="font-size:8.2pt;">
+      <strong>第一步（加密轮关系）：</strong>设初始置换后为 <span class="math">L<sub>0</sub>, R<sub>0</sub></span>。第 <span class="math">i</span> 轮加密满足 <span class="math">L<sub>i</sub> = R<sub>i−1</sub>, R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)</span>。由 <span class="math">X⊕X=0, X⊕0=X</span> 可反推上一轮：<span class="math">R<sub>i−1</sub> = L<sub>i</sub>, L<sub>i−1</sub> = R<sub>i</sub> ⊕ F(L<sub>i</sub>, K<sub>i</sub>)</span>（不要求 <span class="math">F</span> 可逆）。<br>
+      <strong>第二步（解密第1轮）：</strong>加密末轮交换左右再做 <span class="math">IP<sup>−1</sup></span> 得 <span class="math">C = IP<sup>−1</sup>(R<sub>16</sub>∥L<sub>16</sub>)</span>。解密先做 <span class="math">IP</span> 得 <span class="math">L<sub>0</sub>'=R<sub>16</sub>, R<sub>0</sub>'=L<sub>16</sub></span>。用 <span class="math">K<sub>16</sub></span> 解密第 1 轮：<span class="math">L<sub>1</sub>' = R<sub>0</sub>' = L<sub>16</sub> = R<sub>15</sub></span>；<span class="math">R<sub>1</sub>' = L<sub>0</sub>' ⊕ F(R<sub>0</sub>', K<sub>16</sub>) = R<sub>16</sub> ⊕ F(L<sub>16</sub>, K<sub>16</sub>) = [L<sub>15</sub> ⊕ F(R<sub>15</sub>, K<sub>16</sub>)] ⊕ F(R<sub>15</sub>, K<sub>16</sub>) = L<sub>15</sub></span>，恰好恢复 <span class="math">R<sub>15</sub>∥L<sub>15</sub></span>。<br>
+      <strong>第三步（推广16轮）：</strong>依次逆序使用 <span class="math">K<sub>15</sub>,…,K<sub>1</sub></span>，得 <span class="math">L<sub>16</sub>'=R<sub>0</sub>, R<sub>16</sub>'=L<sub>0</sub></span>。执行末轮交换得 <span class="math">L<sub>0</sub>∥R<sub>0</sub></span>，再做 <span class="math">IP<sup>−1</sup></span> 得原明文 <span class="math">M</span>。故 <span class="math">D<sub>K</sub>(E<sub>K</sub>(M))=M</span>。证毕。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="badge">备用 2</span>DES 与 AES 功能对比（原题 6.6）+ 一轮 DES 流程速览（原题 4.11）</div>
+    </div>
+    <table class="std-table compact-table">
+      <thead><tr><th style="width:26%;">DES 组成部分</th><th style="width:22%;">AES 对应部分</th><th style="width:52%;">对比理由（照抄）</th></tr></thead>
+      <tbody>
+        <tr><td>(a) 子密钥与 <span class="math">F</span> 输入异或</td><td><strong>AddRoundKey</strong></td><td>都将状态与轮密钥异或，实现数据与密钥结合。</td></tr>
+        <tr><td>(b) <span class="math">F</span> 输出与左半部分异或</td><td><strong>MixColumns</strong></td><td>使新状态受不同数据部分相互作用与混合。</td></tr>
+        <tr><td>(c) <span class="math">F</span> 函数（非线性作用）</td><td><strong>SubBytes</strong></td><td>均通过 S 盒引入非线性字节代替。</td></tr>
+        <tr><td>(d) 置换 <span class="math">P</span></td><td><strong>ShiftRows</strong></td><td>均承担改变位置（位置重排）的功能。</td></tr>
+        <tr><td>(e) 左右两半交换</td><td><strong>不需要</strong></td><td>AES 为 SPN 结构，每轮直接对整个状态做可逆变换，无需半部交换。</td></tr>
+      </tbody>
+    </table>
+    <div class="formula-box" style="margin-top:4px;font-size:8.1pt;">
+      <strong>一轮 DES 流程（原题 4.11，表见 P11–P12）：</strong><br>
+      (a) <span class="math">K</span>(64位) → <strong>PC-1</strong> → <span class="math">C<sub>0</sub>∥D<sub>0</sub></span> → 各循环左移1位 → <strong>PC-2</strong> → <span class="math">K<sub>1</sub></span> (<span class="mono">0B02679B49A5</span>)<br>
+      (b) <span class="math">M</span>(64位) → <strong>IP</strong> → <span class="math">L<sub>0</sub>∥R<sub>0</sub></span> (<span class="mono">CC00CCFF / F0AAF0AA</span>) &nbsp;|&nbsp; (c) <span class="math">R<sub>0</sub></span> → <strong>E表</strong> → <span class="math">E(R<sub>0</sub>)</span> (<span class="mono">7A15557A1555</span>)<br>
+      (d) <span class="math">A = E(R<sub>0</sub>)⊕K<sub>1</sub></span> (<span class="mono">711732E15CF0</span>) &nbsp;|&nbsp; (e)(f) <span class="math">A</span> 分8组6位，<strong>首尾2位=行，中间4位=列</strong>，查 <span class="math">S<sub>1</sub>~S<sub>8</sub></span> → <span class="math">B</span> (<span class="mono">0C216D50</span>)<br>
+      (g) <span class="math">B</span> → <strong>P表</strong> → <span class="math">P(B)</span> (<span class="mono">921C209C</span>) &nbsp;|&nbsp; (h) <span class="math">L<sub>1</sub>=R<sub>0</sub>, R<sub>1</sub>=L<sub>0</sub>⊕P(B)</span> (<span class="mono">5E1CEC63</span>) &nbsp;|&nbsp; (i) <strong>交换 <span class="math">R<sub>1</sub>∥L<sub>1</sub></span></strong> → <strong>IP<sup>−1</sup></strong> → <span class="math">C</span> (<span class="mono">01635476D8AFCDAE</span>)
+    </div>
+    <div class="small-note" style="margin-top:2px;">
+      <strong>16 进制↔2进制速查：</strong>0=0000, 1=0001, 2=0010, 3=0011, 4=0100, 5=0101, 6=0110, 7=0111, 8=1000, 9=1001, A=1010, B=1011, C=1100, D=1101, E=1110, F=1111。
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 11: APPENDIX DES TABLES ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">📋 备用附录 A：DES 全套标准置换表（NIST FIPS 46-3）</div>
+  <div class="small-note" style="margin-bottom:3px;">
+    <strong>读表规则：</strong>输入从左到右按 1 编号；表格数字表示取输入的第几位。PC-1 粗黑线上下分别为 <span class="math">C<sub>0</sub></span> 和 <span class="math">D<sub>0</sub></span>。
+  </div>
+  <div class="des-flex">
+    
+    <div class="des-box">
+      <div class="des-title">表 1：初始置换表 IP（前4行=L0，后4行=R0）</div>
+      <table class="des-grid"><tbody><tr><td>58</td><td>50</td><td>42</td><td>34</td><td>26</td><td>18</td><td>10</td><td>2</td></tr><tr><td>60</td><td>52</td><td>44</td><td>36</td><td>28</td><td>20</td><td>12</td><td>4</td></tr><tr><td>62</td><td>54</td><td>46</td><td>38</td><td>30</td><td>22</td><td>14</td><td>6</td></tr><tr><td>64</td><td>56</td><td>48</td><td>40</td><td>32</td><td>24</td><td>16</td><td>8</td></tr><tr style="border-top: 2px solid #0f172a;"><td>57</td><td>49</td><td>41</td><td>33</td><td>25</td><td>17</td><td>9</td><td>1</td></tr><tr><td>59</td><td>51</td><td>43</td><td>35</td><td>27</td><td>19</td><td>11</td><td>3</td></tr><tr><td>61</td><td>53</td><td>45</td><td>37</td><td>29</td><td>21</td><td>13</td><td>5</td></tr><tr><td>63</td><td>55</td><td>47</td><td>39</td><td>31</td><td>23</td><td>15</td><td>7</td></tr></tbody></table>
+    </div>
+    
+    <div class="des-box">
+      <div class="des-title">表 2：逆初始置换表 IP⁻¹（输入 R_n ∥ L_n）</div>
+      <table class="des-grid"><tbody><tr><td>40</td><td>8</td><td>48</td><td>16</td><td>56</td><td>24</td><td>64</td><td>32</td></tr><tr><td>39</td><td>7</td><td>47</td><td>15</td><td>55</td><td>23</td><td>63</td><td>31</td></tr><tr><td>38</td><td>6</td><td>46</td><td>14</td><td>54</td><td>22</td><td>62</td><td>30</td></tr><tr><td>37</td><td>5</td><td>45</td><td>13</td><td>53</td><td>21</td><td>61</td><td>29</td></tr><tr><td>36</td><td>4</td><td>44</td><td>12</td><td>52</td><td>20</td><td>60</td><td>28</td></tr><tr><td>35</td><td>3</td><td>43</td><td>11</td><td>51</td><td>19</td><td>59</td><td>27</td></tr><tr><td>34</td><td>2</td><td>42</td><td>10</td><td>50</td><td>18</td><td>58</td><td>26</td></tr><tr><td>33</td><td>1</td><td>41</td><td>9</td><td>49</td><td>17</td><td>57</td><td>25</td></tr></tbody></table>
+    </div>
+    
+    <div class="des-box">
+      <div class="des-title">表 3：扩展置换表 E（32位 → 48位）</div>
+      <table class="des-grid"><tbody><tr><td>32</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr><tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr><tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr><tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr><tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr><tr><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>1</td></tr></tbody></table>
+    </div>
+    
+    <div class="des-box">
+      <div class="des-title">表 4：P 置换表（32位 → 32位）</div>
+      <table class="des-grid"><tbody><tr><td>16</td><td>7</td><td>20</td><td>21</td><td>29</td><td>12</td><td>28</td><td>17</td></tr><tr><td>1</td><td>15</td><td>23</td><td>26</td><td>5</td><td>18</td><td>31</td><td>10</td></tr><tr><td>2</td><td>8</td><td>24</td><td>14</td><td>32</td><td>27</td><td>3</td><td>9</td></tr><tr><td>19</td><td>13</td><td>30</td><td>6</td><td>22</td><td>11</td><td>4</td><td>25</td></tr></tbody></table>
+    </div>
+    
+    <div class="des-box">
+      <div class="des-title">表 5：密钥置换 PC-1（粗线上下为 C0 / D0）</div>
+      <table class="des-grid"><tbody><tr><td>57</td><td>49</td><td>41</td><td>33</td><td>25</td><td>17</td><td>9</td></tr><tr><td>1</td><td>58</td><td>50</td><td>42</td><td>34</td><td>26</td><td>18</td></tr><tr><td>10</td><td>2</td><td>59</td><td>51</td><td>43</td><td>35</td><td>27</td></tr><tr><td>19</td><td>11</td><td>3</td><td>60</td><td>52</td><td>44</td><td>36</td></tr><tr style="border-top: 2px solid #0f172a;"><td>63</td><td>55</td><td>47</td><td>39</td><td>31</td><td>23</td><td>15</td></tr><tr><td>7</td><td>62</td><td>54</td><td>46</td><td>38</td><td>30</td><td>22</td></tr><tr><td>14</td><td>6</td><td>61</td><td>53</td><td>45</td><td>37</td><td>29</td></tr><tr><td>21</td><td>13</td><td>5</td><td>28</td><td>20</td><td>12</td><td>4</td></tr></tbody></table>
+    </div>
+    
+    <div class="des-box">
+      <div class="des-title">表 6：密钥压缩 PC-2（56位 → 48位 Ki）</div>
+      <table class="des-grid"><tbody><tr><td>14</td><td>17</td><td>11</td><td>24</td><td>1</td><td>5</td></tr><tr><td>3</td><td>28</td><td>15</td><td>6</td><td>21</td><td>10</td></tr><tr><td>23</td><td>19</td><td>12</td><td>4</td><td>26</td><td>8</td></tr><tr><td>16</td><td>7</td><td>27</td><td>20</td><td>13</td><td>2</td></tr><tr><td>41</td><td>52</td><td>31</td><td>37</td><td>47</td><td>55</td></tr><tr><td>30</td><td>40</td><td>51</td><td>45</td><td>33</td><td>48</td></tr><tr><td>44</td><td>49</td><td>39</td><td>56</td><td>34</td><td>53</td></tr><tr><td>46</td><td>42</td><td>50</td><td>36</td><td>29</td><td>32</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:7px;padding:4px 8px;">
+    <div class="lbl" style="margin-bottom:2px;font-size:8.4pt;">表 7：DES 16 轮循环左移位数表（第 1, 2, 9, 16 轮移 1 位，其余移 2 位）</div>
+    <table class="std-table center-table compact-table">
+      <tr><th class="row-lbl">轮数 i</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th></tr>
+      <tr><th class="row-lbl">左移位数</th><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>2</strong></td><td><strong>1</strong></td></tr>
+    </table>
+  </div>
+
+  <!-- ===================== PAGE 12: APPENDIX S-BOXES ===================== -->
+  <div class="page-break"></div>
+  <div class="part-header" style="margin-top:0;">📋 备用附录 B：DES 全部 8 个标准 S 盒（S<sub>1</sub> ～ S<sub>8</sub>）</div>
+  <div class="small-note" style="margin-bottom:4px;">
+    <strong>查表口诀：</strong>每组 6 位 <span class="mono">b1 b2 b3 b4 b5 b6</span>：<strong>行号 = (b1 b6)<sub>2</sub></strong>(0~3)，<strong>列号 = (b2 b3 b4 b5)<sub>2</sub></strong>(0~15)，查出十进制再转 4 位二进制！
+  </div>
+  
+    <div class="sbox-wrap">
+      <div class="des-title">S<sub>1</sub> 盒</div>
+      <table class="des-grid sbox-grid"><thead><tr><th>行\列</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><th>0</th><td>14</td><td>4</td><td>13</td><td>1</td><td>2</td><td>15</td><td>11</td><td>8</td><td>3</td><td>10</td><td>6</td><td>12</td><td>5</td><td>9</td><td>0</td><td>7</td></tr><tr><th>1</th><td>0</td><td>15</td><td>7</td><td>4</td><td>14</td><td>2</td><td>13</td><td>1</td><td>10</td><td>6</td><td>12</td><td>11</td><td>9</td><td>5</td><td>3</td><td>8</td></tr><tr><th>2</th><td>4</td><td>1</td><td>14</td><td>8</td><td>13</td><td>6</td><td>2</td><td>11</td><td>15</td><td>12</td><td>9</td><td>7</td><td>3</td><td>10</td><td>5</td><td>0</td></tr><tr><th>3</th><td>15</td><td>12</td><td>8</td><td>2</td><td>4</td><td>9</td><td>1</td><td>7</td><td>5</td><td>11</td><td>3</td><td>14</td><td>10</td><td>0</td><td>6</td><td>13</td></tr></tbody></table>
+    </div>
+
+    <div class="sbox-wrap">
+      <div class="des-title">S<sub>2</sub> 盒</div>
+      <table class="des-grid sbox-grid"><thead><tr><th>行\列</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><th>0</th><td>15</td><td>1</td><td>8</td><td>14</td><td>6</td><td>11</td><td>3</td><td>4</td><td>9</td><td>7</td><td>2</td><td>13</td><td>12</td><td>0</td><td>5</td><td>10</td></tr><tr><th>1</th><td>3</td><td>13</td><td>4</td><td>7</td><td>15</td><td>2</td><td>8</td><td>14</td><td>12</td><td>0</td><td>1</td><td>10</td><td>6</td><td>9</td><td>11</td><td>5</td></tr><tr><th>2</th><td>0</td><td>14</td><td>7</td><td>11</td><td>10</td><td>4</td><td>13</td><td>1</td><td>5</td><td>8</td><td>12</td><td>6</td><td>9</td><td>3</td><td>2</td><td>15</td></tr><tr><th>3</th><td>13</td><td>8</td><td>10</td><td>1</td><td>3</td><td>15</td><td>4</td><td>2</td><td>11</td><td>6</td><td>7</td><td>12</td><td>0</td><td>5</td><td>14</td><td>9</td></tr></tbody></table>
+    </div>
+
+    <div class="sbox-wrap">
+      <div class="des-title">S<sub>3</sub> 盒</div>
+      <table class="des-grid sbox-grid"><thead><tr><th>行\列</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><th>0</th><td>10</td><td>0</td><td>9</td><td>14</td><td>6</td><td>3</td><td>15</td><td>5</td><td>1</td><td>13</td><td>12</td><td>7</td><td>11</td><td>4</td><td>2</td><td>8</td></tr><tr><th>1</th><td>13</td><td>7</td><td>0</td><td>9</td><td>3</td><td>4</td><td>6</td><td>10</td><td>2</td><td>8</td><td>5</td><td>14</td><td>12</td><td>11</td><td>15</td><td>1</td></tr><tr><th>2</th><td>13</td><td>6</td><td>4</td><td>9</td><td>8</td><td>15</td><td>3</td><td>0</td><td>11</td><td>1</td><td>2</td><td>12</td><td>5</td><td>10</td><td>14</td><td>7</td></tr><tr><th>3</th><td>1</td><td>10</td><td>13</td><td>0</td><td>6</td><td>9</td><td>8</td><td>7</td><td>4</td><td>15</td><td>14</td><td>3</td><td>11</td><td>5</td><td>2</td><td>12</td></tr></tbody></table>
+    </div>
+
+    <div class="sbox-wrap">
+      <div class="des-title">S<sub>4</sub> 盒</div>
+      <table class="des-grid sbox-grid"><thead><tr><th>行\列</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><th>0</th><td>7</td><td>13</td><td>14</td><td>3</td><td>0</td><td>6</td><td>9</td><td>10</td><td>1</td><td>2</td><td>8</td><td>5</td><td>11</td><td>12</td><td>4</td><td>15</td></tr><tr><th>1</th><td>13</td><td>8</td><td>11</td><td>5</td><td>6</td><td>15</td><td>0</td><td>3</td><td>4</td><td>7</td><td>2</td><td>12</td><td>1</td><td>10</td><td>14</td><td>9</td></tr><tr><th>2</th><td>10</td><td>6</td><td>9</td><td>0</td><td>12</td><td>11</td><td>7</td><td>13</td><td>15</td><td>1</td><td>3</td><td>14</td><td>5</td><td>2</td><td>8</td><td>4</td></tr><tr><th>3</th><td>3</td><td>15</td><td>0</td><td>6</td><td>10</td><td>1</td><td>13</td><td>8</td><td>9</td><td>4</td><td>5</td><td>11</td><td>12</td><td>7</td><td>2</td><td>14</td></tr></tbody></table>
+    </div>
+
+    <div class="sbox-wrap">
+      <div class="des-title">S<sub>5</sub> 盒</div>
+      <table class="des-grid sbox-grid"><thead><tr><th>行\列</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><th>0</th><td>2</td><td>12</td><td>4</td><td>1</td><td>7</td><td>10</td><td>11</td><td>6</td><td>8</td><td>5</td><td>3</td><td>15</td><td>13</td><td>0</td><td>14</td><td>9</td></tr><tr><th>1</th><td>14</td><td>11</td><td>2</td><td>12</td><td>4</td><td>7</td><td>13</td><td>1</td><td>5</td><td>0</td><td>15</td><td>10</td><td>3</td><td>9</td><td>8</td><td>6</td></tr><tr><th>2</th><td>4</td><td>2</td><td>1</td><td>11</td><td>10</td><td>13</td><td>7</td><td>8</td><td>15</td><td>9</td><td>12</td><td>5</td><td>6</td><td>3</td><td>0</td><td>14</td></tr><tr><th>3</th><td>11</td><td>8</td><td>12</td><td>7</td><td>1</td><td>14</td><td>2</td><td>13</td><td>6</td><td>15</td><td>0</td><td>9</td><td>10</td><td>4</td><td>5</td><td>3</td></tr></tbody></table>
+    </div>
+
+    <div class="sbox-wrap">
+      <div class="des-title">S<sub>6</sub> 盒</div>
+      <table class="des-grid sbox-grid"><thead><tr><th>行\列</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><th>0</th><td>12</td><td>1</td><td>10</td><td>15</td><td>9</td><td>2</td><td>6</td><td>8</td><td>0</td><td>13</td><td>3</td><td>4</td><td>14</td><td>7</td><td>5</td><td>11</td></tr><tr><th>1</th><td>10</td><td>15</td><td>4</td><td>2</td><td>7</td><td>12</td><td>9</td><td>5</td><td>6</td><td>1</td><td>13</td><td>14</td><td>0</td><td>11</td><td>3</td><td>8</td></tr><tr><th>2</th><td>9</td><td>14</td><td>15</td><td>5</td><td>2</td><td>8</td><td>12</td><td>3</td><td>7</td><td>0</td><td>4</td><td>10</td><td>1</td><td>13</td><td>11</td><td>6</td></tr><tr><th>3</th><td>4</td><td>3</td><td>2</td><td>12</td><td>9</td><td>5</td><td>15</td><td>10</td><td>11</td><td>14</td><td>1</td><td>7</td><td>6</td><td>0</td><td>8</td><td>13</td></tr></tbody></table>
+    </div>
+
+    <div class="sbox-wrap">
+      <div class="des-title">S<sub>7</sub> 盒</div>
+      <table class="des-grid sbox-grid"><thead><tr><th>行\列</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><th>0</th><td>4</td><td>11</td><td>2</td><td>14</td><td>15</td><td>0</td><td>8</td><td>13</td><td>3</td><td>12</td><td>9</td><td>7</td><td>5</td><td>10</td><td>6</td><td>1</td></tr><tr><th>1</th><td>13</td><td>0</td><td>11</td><td>7</td><td>4</td><td>9</td><td>1</td><td>10</td><td>14</td><td>3</td><td>5</td><td>12</td><td>2</td><td>15</td><td>8</td><td>6</td></tr><tr><th>2</th><td>1</td><td>4</td><td>11</td><td>13</td><td>12</td><td>3</td><td>7</td><td>14</td><td>10</td><td>15</td><td>6</td><td>8</td><td>0</td><td>5</td><td>9</td><td>2</td></tr><tr><th>3</th><td>6</td><td>11</td><td>13</td><td>8</td><td>1</td><td>4</td><td>10</td><td>7</td><td>9</td><td>5</td><td>0</td><td>15</td><td>14</td><td>2</td><td>3</td><td>12</td></tr></tbody></table>
+    </div>
+
+    <div class="sbox-wrap">
+      <div class="des-title">S<sub>8</sub> 盒</div>
+      <table class="des-grid sbox-grid"><thead><tr><th>行\列</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><th>0</th><td>13</td><td>2</td><td>8</td><td>4</td><td>6</td><td>15</td><td>11</td><td>1</td><td>10</td><td>9</td><td>3</td><td>14</td><td>5</td><td>0</td><td>12</td><td>7</td></tr><tr><th>1</th><td>1</td><td>15</td><td>13</td><td>8</td><td>10</td><td>3</td><td>7</td><td>4</td><td>12</td><td>5</td><td>6</td><td>11</td><td>0</td><td>14</td><td>9</td><td>2</td></tr><tr><th>2</th><td>7</td><td>11</td><td>4</td><td>1</td><td>9</td><td>12</td><td>14</td><td>2</td><td>0</td><td>6</td><td>10</td><td>13</td><td>15</td><td>3</td><td>5</td><td>8</td></tr><tr><th>3</th><td>2</td><td>1</td><td>14</td><td>7</td><td>4</td><td>10</td><td>8</td><td>13</td><td>15</td><td>12</td><td>9</td><td>0</td><td>3</td><td>5</td><td>6</td><td>11</td></tr></tbody></table>
+    </div>
+
+</div>
+</body>
+</html>

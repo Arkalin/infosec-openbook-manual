@@ -1,0 +1,30 @@
+# 构建生成物与中间文件
+manual.html
+manual_pass1.html
+*.pdf
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# 编辑器与临时文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.tmp
+*.log
